@@ -149,7 +149,7 @@ For Teams Tab Application
       ```
         - uses: file/createOrUpdateJsonFile
           with:
-            target: ./{YOUR-APP-NAME}/appsettings.Development.json
+            target: ../{YOUR-APP-NAME}/appsettings.Development.json
             appsettings:
               TeamsFx:
                 Authentication:
