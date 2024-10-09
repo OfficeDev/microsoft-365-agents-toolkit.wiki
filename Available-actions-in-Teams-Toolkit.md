@@ -145,8 +145,8 @@ Includes the above variables and additionally:
    - **Solution**: Adjust the `clientSecretExpireDays` according to the allowed lifetime.
 
 8. **ClientSecretNotAllowedError**
-   - **Reason**: Client secrets are not allowed as per the application policy.
-   - **Solution**: Check the application policies and possibly alter the approach to authentications.
+   - **Reason**: Client secrets are not allowed as per the application policy configured by your tenant admin.
+   - **Solution**: You can create a [M365 developer tenant](https://developer.microsoft.com/en-us/microsoft-365/dev-program) and login to that tenant to continue development or create an Entra app manually with the help of your tenant admin and follow [Use an existing Microsoft Entra app for your Teams app](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/provision#use-an-existing-microsoft-entra-app-for-your-teams-app) or [Use an existing Microsoft Entra app for your bot](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/provision#use-an-existing-microsoft-entra-app-for-your-bot) to configure the Entra app manually.
 
 ### General Troubleshooting Steps:
 
