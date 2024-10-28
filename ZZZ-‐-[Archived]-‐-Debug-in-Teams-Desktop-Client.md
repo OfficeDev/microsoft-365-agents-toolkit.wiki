@@ -1,3 +1,5 @@
+> [!IMPORTANT]
+> Content in this document has been moved to [Teams platform documentation](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/debug-apps-in-teams-desktop-client). Please do not refer to or update this document.
 
 Teams Toolkit offers the ability to start debugging the application using the Teams Desktop Client
 
