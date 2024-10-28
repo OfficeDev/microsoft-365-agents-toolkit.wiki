@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> Content in this document has been moved to [Teams platform documentation](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/update-bot-me-app-to-use-certificate-or-msi-for-authentication?tabs=certificate%2Cjs1%2Cjs2). Please do not refer to or update this document.
+
 ## Introduction:
 You can follow this guide to update your existing bot project to use [certificate](#steps-updating-to-certificate) or [MSI](#steps-updating-to-msi) for bot authentication to resolve the compliance issue of using Entra id with secret.
 
