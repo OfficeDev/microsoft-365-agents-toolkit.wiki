@@ -251,7 +251,7 @@ Teams Toolkit uses Dev Tunnel for tunneling, but you could customize the tunneli
 
 You can use your existing Teams app ID instead of registering a new one with Teams Toolkit.
 
-You can do this by setting the `TEAMS_APP_ID` environment variable. When `TEAMS_APP_ID` exist, the `teamsApp/create` action won't register a new Teams app, the Teams `manifest.json` file can reference `TEAMS_APP_ID`. <b>[Learn more about Teams Toolkit actions](https://aka.ms/teamsfx-actions#aadappcreate)</b>
+You can do this by setting the `TEAMS_APP_ID` environment variable. When TEAMS_APP_ID has already been registered in the Teams Developer Portal, the teamsApp/create action won't register a new Teams app. The Teams manifest.json file can reference TEAMS_APP_ID. <b>[Learn more about Teams Toolkit actions](https://aka.ms/teamsfx-actions#aadappcreate)</b>
 
 If you are developing with a Teams Toolkit scaffolded project, you can set it in `.env` files listed under the env folder.
 
