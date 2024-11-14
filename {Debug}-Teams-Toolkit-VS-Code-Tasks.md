@@ -8,24 +8,25 @@ A Teams Toolkit generated project has pre-defined a set of VS Code tasks in its 
 
 Aligning with the official VS Code schema, the `tasks.json` contains **`tasks`** top-level properties, which defines all the tasks and execution sequence used by Teams Toolkit. Following shows the summary of those pre-defined tasks:
 
-| Task Label<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(Type:Command)*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description |
-|-----|-----|
-| **Start Teams App Locally** | The entry task of debug, to be referenced by `launch.json`. |
-| **Validate & Install prerequisites**<br>(*teamsfx:debug-check-prerequisites*) | Check and auto-resolve prerequisites required by debugging. |
-| **Install NPM packages**<br>(*teamsfx:debug-npm-install*) | NPM install for each sub-project. |
-| **Install Azure Functions binding extensions**<br>(*shell:dotnet ...*) | Install extension for Azure Functions sub-project. |
-| **Start local tunnel**<br>(*teamsfx:debug-start-local-tunnel*) | Start local tunneling for bot sub-project. |
-| **Set up tab**<br>(*teamsfx:debug-set-up-tab*) | Prepare local launch information for Tab. |
-| **Set up bot**<br>(*teamsfx:debug-set-up-bot*) | Register resources and prepare local launch information for Bot. |
-| **Set up SSO**<br>(*teamsfx:debug-set-up-sso*) | Register resources and prepare local launch information for SSO functionality. |
-| **Build & Upload Teams manifest**<br>(*teamsfx:debug-prepare-manifest*) | Build then upload Teams App manifest. |
-| **Start services**<br>(*shell:npm run ...*) | Launch all local services. |
+| Task Label<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_(Type:Command)_&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| **Start Teams App Locally**                                                                                                                                                                                                                                                                | The entry task of debug, to be referenced by `launch.json`.                    |
+| **Validate & Install prerequisites**<br>(_teamsfx:debug-check-prerequisites_)                                                                                                                                                                                                              | Check and auto-resolve prerequisites required by debugging.                    |
+| **Install NPM packages**<br>(_teamsfx:debug-npm-install_)                                                                                                                                                                                                                                  | NPM install for each sub-project.                                              |
+| **Install Azure Functions binding extensions**<br>(_shell:dotnet ..._)                                                                                                                                                                                                                     | Install extension for Azure Functions sub-project.                             |
+| **Start local tunnel**<br>(_teamsfx:debug-start-local-tunnel_)                                                                                                                                                                                                                             | Start local tunneling for bot sub-project.                                     |
+| **Set up tab**<br>(_teamsfx:debug-set-up-tab_)                                                                                                                                                                                                                                             | Prepare local launch information for Tab.                                      |
+| **Set up bot**<br>(_teamsfx:debug-set-up-bot_)                                                                                                                                                                                                                                             | Register resources and prepare local launch information for Bot.               |
+| **Set up SSO**<br>(_teamsfx:debug-set-up-sso_)                                                                                                                                                                                                                                             | Register resources and prepare local launch information for SSO functionality. |
+| **Build & Upload Teams manifest**<br>(_teamsfx:debug-prepare-manifest_)                                                                                                                                                                                                                    | Build then upload Teams App manifest.                                          |
+| **Start services**<br>(_shell:npm run ..._)                                                                                                                                                                                                                                                | Launch all local services.                                                     |
 
 > Note: Depend on your project type, your `tasks.json` may contain a subset of above tasks.
 >
-> For customization, all *teamsfx:debug-* tasks contain `args` as inputs. See each section of task definition about the `args` schema.
+> For customization, all _teamsfx:debug-_ tasks contain `args` as inputs. See each section of task definition about the `args` schema.
 
 ## Task Definition
+
 This sections shows the details of each task.
 
 ### Start Teams App Locally
@@ -34,20 +35,20 @@ This task is the entry point of all other tasks. It represents the full flow to 
 
 ```json
 {
-    "label": "Start Teams App Locally",
-    "dependsOn": [
-        "Validate & Install prerequisites",
-        //// comment out any step(s) you'd like to skip
-        // "Install NPM packages",
-        "Install Azure Functions binding extensions",
-        "Start local tunnel",
-        "Set up Tab",
-        "Set up Bot",
-        "Set up SSO",
-        "Build & Upload Teams manifest",
-        "Start services"
-    ],
-    "dependsOrder": "sequence"
+  "label": "Start Teams App Locally",
+  "dependsOn": [
+    "Validate & Install prerequisites",
+    //// comment out any step(s) you'd like to skip
+    // "Install NPM packages",
+    "Install Azure Functions binding extensions",
+    "Start local tunnel",
+    "Set up Tab",
+    "Set up Bot",
+    "Set up SSO",
+    "Build & Upload Teams manifest",
+    "Start services"
+  ],
+  "dependsOrder": "sequence"
 }
 ```
 
@@ -55,20 +56,20 @@ This task is the entry point of all other tasks. It represents the full flow to 
 
 This task is to validate and install prerequisites that will be used in followed debug steps. If you'd like to skip checking any prerequisite(s), just comment it out.
 
-| Arguments       | type   | required | description                                                                                                                               |
-|-----------------|--------|----------|------------------------------------------------------------------------------------------------------------|
-| prerequisites   | array  | required | The enabled prerequisite checkers. Checkers: nodejs, m365Account, devCert, func, ngrok, dotnet, portOccupancy |
-| portOccupancy   | array  | required | The ports to check if they are in use.                                                                    |
+| Arguments     | type  | required | description                                                                                                   |
+| ------------- | ----- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| prerequisites | array | required | The enabled prerequisite checkers. Checkers: nodejs, m365Account, devCert, func, ngrok, dotnet, portOccupancy |
+| portOccupancy | array | required | The ports to check if they are in use.                                                                        |
 
-| prerequisites  | description |
-|----------------|------------------------------------------------------------------------------------------------------------|
-| nodejs | Validate if Node.js is installed. |
-| m365Account | Sign-in prompt for Microsoft 365 account, then validate if the account enables the sideloading permission. |
-| devCert | Install localhost SSL certificate. It's used to serve the development sites over HTTPS to debug the Tab app in Teams. |
-| func | Install Azure Functions Core Tools. It's used to serve Azure Functions hosted project locally. |
-| ngrok | Install Ngrok. Bot project requires a public message endpoint, and ngrok can help create public tunnel for your local service. |
-| dotnet | Ensure .NET Core SDK is installed. TeamsFx Azure Functions project depends on extra .NET binding extensions for HTTP trigger authorization. |
-| portOccupancy | Validate available ports to ensure those debug ones are not occupied. |
+| prerequisites | description                                                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| nodejs        | Validate if Node.js is installed.                                                                                                           |
+| m365Account   | Sign-in prompt for Microsoft 365 account, then validate if the account enables the sideloading permission.                                  |
+| devCert       | Install localhost SSL certificate. It's used to serve the development sites over HTTPS to debug the Tab app in Teams.                       |
+| func          | Install Azure Functions Core Tools. It's used to serve Azure Functions hosted project locally.                                              |
+| ngrok         | Install Ngrok. Bot project requires a public message endpoint, and ngrok can help create public tunnel for your local service.              |
+| dotnet        | Ensure .NET Core SDK is installed. TeamsFx Azure Functions project depends on extra .NET binding extensions for HTTP trigger authorization. |
+| portOccupancy | Validate available ports to ensure those debug ones are not occupied.                                                                       |
 
 > **Note**: Teams Toolkit downloads npm package ngrok@4.3.3 which contains [NGROK](https://ngrok.com/) v2.3.40. Customer must have a valid license to use NGROK software. Microsoft does not license use of the NGROK.
 
@@ -100,6 +101,7 @@ This task is to validate and install prerequisites that will be used in followed
 ```
 
 For newly created project, there may be following ports to be validated:
+
 - 53000: the default port for local tab service
 - 3978: the default port for local bot service
 - 9239: the default debugger port for local bot service
@@ -111,39 +113,40 @@ For newly created project, there may be following ports to be validated:
 
 This task is to install npm packages for all sub projects.
 
-| Arguments       | Type    | Required | Description                                                                                                   |
-|-----------------|---------|----------|---------------------------------------------------------------------------------------------------------------|
-| projects        | array   | required | The configuration for each subproject.                                                                        |
-| forceUpdate     | boolean | optional | Default: false. *false*: only install when dependency changes. *true*: always run npm install script.|
+| Arguments   | Type    | Required | Description                                                                                           |
+| ----------- | ------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| projects    | array   | required | The configuration for each subproject.                                                                |
+| forceUpdate | boolean | optional | Default: false. _false_: only install when dependency changes. _true_: always run npm install script. |
 
-| projects        | Type   | Required | Description                                                                                                     |
-|-----------------|--------|----------|-----------------------------------------------------------------------------------------------------------------|
-| npmInstallArgs  | array  | optional | The args of the `npm install` command. e.g. `["--no-audit"]` means execute the `npm install --no-audit` command.|
-| cwd             | string | required | Target folder.                                                                                                  |
+| projects       | Type   | Required | Description                                                                                                      |
+| -------------- | ------ | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| npmInstallArgs | array  | optional | The args of the `npm install` command. e.g. `["--no-audit"]` means execute the `npm install --no-audit` command. |
+| cwd            | string | required | Target folder.                                                                                                   |
 
 #### Sample
+
 ```json
 {
-    "label": "Install NPM packages",
-    "type": "teamsfx",
-    "command": "debug-npm-install",
-    "args": {
-        "projects": [
-            {
-                "cwd": "${workspaceFolder}/tabs",
-                "npmInstallArgs": [
-                    "--no-audit",
-                    // use your own npm install args
-                    "--registry=https://my-npm-reg/..."
-                ],
-            },
-            {
-                "cwd": "${workspaceFolder}/bot",
-                "npmInstallArgs": ["--no-audit"],
-            }
-        ],
-        "forceUpdate": false
-    }
+  "label": "Install NPM packages",
+  "type": "teamsfx",
+  "command": "debug-npm-install",
+  "args": {
+    "projects": [
+      {
+        "cwd": "${workspaceFolder}/tabs",
+        "npmInstallArgs": [
+          "--no-audit",
+          // use your own npm install args
+          "--registry=https://my-npm-reg/..."
+        ]
+      },
+      {
+        "cwd": "${workspaceFolder}/bot",
+        "npmInstallArgs": ["--no-audit"]
+      }
+    ],
+    "forceUpdate": false
+  }
 }
 ```
 
@@ -152,36 +155,39 @@ This task is to install npm packages for all sub projects.
 This task is to install TeamsFx Azure Functions binding extensions for your backend API project. It's a VS Code built-in `shell` task so you can follow the [VS Code doc](https://code.visualstudio.com/docs/editor/tasks#_custom-tasks) to customize your own options.
 
 #### Sample
+
 ```json
 {
-    "label": "Install Azure Functions binding extensions",
-    "type": "shell",
-    "command": "dotnet extensions.csproj -o ./bin --ignore-failed-sources",
-    "options": {
-        "cwd": "${workspaceFolder}/api",
-        "env": {
-            "PATH": "${command:fx-extension.get-dotnet-path}${env:PATH}"
-        }
-    },
-    "presentation": {
-        "reveal": "silent"
+  "label": "Install Azure Functions binding extensions",
+  "type": "shell",
+  "command": "dotnet extensions.csproj -o ./bin --ignore-failed-sources",
+  "options": {
+    "cwd": "${workspaceFolder}/api",
+    "env": {
+      "PATH": "${command:fx-extension.get-dotnet-path}${env:PATH}"
     }
+  },
+  "presentation": {
+    "reveal": "silent"
+  }
 }
 ```
 
-> Note: the `${command:fx-extension.get-dotnet-path}` variable reference is to get dotnet path installed by Teams Toolkit (from the *Validate & Install prerequisites* task).
+> Note: the `${command:fx-extension.get-dotnet-path}` variable reference is to get dotnet path installed by Teams Toolkit (from the _Validate & Install prerequisites_ task).
 
 ### Start local tunnel
 
 This task is to start local tunnel service (ngrok) to make your local bot message endpoint public.
 
-| Arguments       | Type    | Required | Description                                                                                                                                                                                             |
-|-----------------|---------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ngrokArgs        | string or string[]  | required | The ngrok command line arguments to start the tunnel. Full references can be found in [ngrok document](https://ngrok.com/docs/ngrok-agent/ngrok). |
-| tunnelInspection | string  | optional | Teams Toolkit tries to get tunnel public URL from ngrok log first, then the first PublicURL via default inspection "http://127.0.0.1:4040/api/tunnels". If you specify your own `ngrokArgs` with different log format or inspection, set this arg to provide your own inspection location. |
+| Arguments        | Type               | Required | Description                                                                                                                                                                                                                                                                                |
+| ---------------- | ------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ngrokArgs        | string or string[] | required | The ngrok command line arguments to start the tunnel. Full references can be found in [ngrok document](https://ngrok.com/docs/ngrok-agent/ngrok).                                                                                                                                          |
+| tunnelInspection | string             | optional | Teams Toolkit tries to get tunnel public URL from ngrok log first, then the first PublicURL via default inspection "http://127.0.0.1:4040/api/tunnels". If you specify your own `ngrokArgs` with different log format or inspection, set this arg to provide your own inspection location. |
 
 #### Sample
+
 **1. The default one used by TeamsFx templates.** Teams Toolkit installs its own ngrok binary and start tunnel with command `ngrok http 3978 --log=stdout --log-format=logfmt`.
+
 ```json
 {
     "label": "Start local tunnel",
@@ -196,6 +202,7 @@ This task is to start local tunnel service (ngrok) to make your local bot messag
 ```
 
 **2. Change port.** To use another port for local bot service (e.g., 3922), you can change the one in `ngrokArgs`. Note that you also need to change the port in bot code (`index.js` or `index.ts`).
+
 ```json
 {
     "label": "Start local tunnel",
@@ -211,6 +218,7 @@ This task is to start local tunnel service (ngrok) to make your local bot messag
 ```
 
 **3. Use your own ngrok command or config.** If you'd like to use your own ngork command (e.g., `ngrok start`) or config (e.g., `any-ngrok.yml`) for advances usages. Note that if you change the log format or set your own inspect path, you need to provide `tunnelInspection` as well.
+
 ```json
 {
     "label": "Start local tunnel",
@@ -227,7 +235,7 @@ This task is to start local tunnel service (ngrok) to make your local bot messag
 },
 ```
 
-**4. Use your own ngrok binary.** 
+**4. Use your own ngrok binary.**
 Start your own ngrok with command `ngrok http 3978` in the terminal and set the ngrok endpoint into the `botMessagingEndpoint`.
 
 ```json
@@ -257,10 +265,10 @@ Start your own ngrok with command `ngrok http 3978` in the terminal and set the 
 
 **5. Totally get rid of ngrok.** If your dev environment does not support ngrok or you'd like to use your own tunnel solution, you can skip/remove this tunnel task and just let Teams Toolkit know your message endpoint.
 
-|Alternative|Description|
-|-|-|
-|Cloud VM|Develop your project on cloud VM (e.g., [Azure VMs](https://azure.microsoft.com/products/virtual-machines/) or [Azure DevTest Labs](https://azure.microsoft.com/products/devtest-lab/)). You can choose either to still use ngrok on your cloud VM, or to directly expose your bot service via VM's public hostname and port.|
-|[localtunnel](https://localtunnel.me/)|An alternative tunnel solution. You can install and run `localtunnel` instead of `ngrok`.|
+| Alternative                            | Description                                                                                                                                                                                                                                                                                                                   |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cloud VM                               | Develop your project on cloud VM (e.g., [Azure VMs](https://azure.microsoft.com/products/virtual-machines/) or [Azure DevTest Labs](https://azure.microsoft.com/products/devtest-lab/)). You can choose either to still use ngrok on your cloud VM, or to directly expose your bot service via VM's public hostname and port. |
+| [localtunnel](https://localtunnel.me/) | An alternative tunnel solution. You can install and run `localtunnel` instead of `ngrok`.                                                                                                                                                                                                                                     |
 
 ```json
 {
@@ -291,21 +299,22 @@ Start your own ngrok with command `ngrok http 3978` in the terminal and set the 
 
 This task is to prepare local launch information for Tab.
 
-| Arguments | Type | Required | Description |
-|--|--|--|--|
-| baseUrl | string | required | The base url that the Tab app will be hosted on. |
+| Arguments | Type   | Required | Description                                      |
+| --------- | ------ | -------- | ------------------------------------------------ |
+| baseUrl   | string | required | The base url that the Tab app will be hosted on. |
 
 #### Sample
+
 ```json
 {
-    "label": "Set up Tab",
-    "type": "teamsfx",
-    "command": "debug-set-up-tab",
-    "args": {
-        "baseUrl": "https://localhost:53000",
-        //// or use your own local port
-        // "baseUrl": "https://localhost:23000",
-    }
+  "label": "Set up Tab",
+  "type": "teamsfx",
+  "command": "debug-set-up-tab",
+  "args": {
+    "baseUrl": "https://localhost:53000"
+    //// or use your own local port
+    // "baseUrl": "https://localhost:23000",
+  }
 }
 ```
 
@@ -313,24 +322,25 @@ This task is to prepare local launch information for Tab.
 
 This task is to register resources and prepare local launch information for Bot.
 
-| Arguments | Type | Required | Description |
-|--|--|--|--|
-| botId                | string | optional | The Microsoft Entra app client id for bot. Set this argument to use an existing bot. |
-| botPassword          | string | optional | The Microsoft Entra app client secret for bot. Set this argument to use an existing bot. |
-| botMessagingEndpoint | string | required | The bot messaging endpoint. If without hostname (e.g., *api/messages*), Teams Toolkit uses the ngrok host from [Start Local Tunnel](#start-local-tunnel) task. If with hostname (e.g., *https://contoso.com/api/messages*), Teams Toolkit uses the provided full URL. |
+| Arguments            | Type   | Required | Description                                                                                                                                                                                                                                                           |
+| -------------------- | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| botId                | string | optional | The Microsoft Entra app client id for bot. Set this argument to use an existing bot.                                                                                                                                                                                  |
+| botPassword          | string | optional | The Microsoft Entra app client secret for bot. Set this argument to use an existing bot.                                                                                                                                                                              |
+| botMessagingEndpoint | string | required | The bot messaging endpoint. If without hostname (e.g., _api/messages_), Teams Toolkit uses the ngrok host from [Start Local Tunnel](#start-local-tunnel) task. If with hostname (e.g., *https://contoso.com/api/messages*), Teams Toolkit uses the provided full URL. |
 
 #### Sample
+
 ```json
 {
-    "label": "Set up Bot",
-    "type": "teamsfx",
-    "command": "debug-set-up-bot",
-    "args": {
-        //// Use your own Microsoft Entra App for bot
-        // "botId": "",
-        // "botPassword": "", // use plain text or environment variable reference like ${env:BOT_PASSWORD}
-        "botMessagingEndpoint": "api/messages"
-    }
+  "label": "Set up Bot",
+  "type": "teamsfx",
+  "command": "debug-set-up-bot",
+  "args": {
+    //// Use your own Microsoft Entra App for bot
+    // "botId": "",
+    // "botPassword": "", // use plain text or environment variable reference like ${env:BOT_PASSWORD}
+    "botMessagingEndpoint": "api/messages"
+  }
 }
 ```
 
@@ -338,26 +348,27 @@ This task is to register resources and prepare local launch information for Bot.
 
 This task is to register resources and prepare local launch information for SSO functionality.
 
-| Arguments | Type | Required | Description |
-|--|--|--|--|
-| clientId            | string | optional | The Microsoft Entra app client id for SSO. Set this argument to use an existing Microsoft Entra App. |
-| clientSecret        | string | optional | The Microsoft Entra app client secret for SSO. Set this argument to use an existing Microsoft Entra App. |
-| objectId            | string | optional | The Microsoft Entra app object id for SSO. Set this argument to use an existing Microsoft Entra App. |
+| Arguments           | Type   | Required | Description                                                                                                        |
+| ------------------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| clientId            | string | optional | The Microsoft Entra app client id for SSO. Set this argument to use an existing Microsoft Entra App.               |
+| clientSecret        | string | optional | The Microsoft Entra app client secret for SSO. Set this argument to use an existing Microsoft Entra App.           |
+| objectId            | string | optional | The Microsoft Entra app object id for SSO. Set this argument to use an existing Microsoft Entra App.               |
 | accessAsUserScopeId | string | optional | The Microsoft Entra app access_as_user scope id for SSO. Set this argument to use an existing Microsoft Entra App. |
 
 #### Sample
+
 ```json
 {
-    "label": "Set up SSO",
-    "type": "teamsfx",
-    "command": "debug-set-up-sso",
-    "args": {
-        //// Use your own Microsoft Entra App for SSO
-        // "clientId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-        // "clientSecret": "plain-text or ${env:YOUR_CLIENT_SECRET}",
-        // "objectId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-        // "accessAsUserScopeId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-    }
+  "label": "Set up SSO",
+  "type": "teamsfx",
+  "command": "debug-set-up-sso",
+  "args": {
+    //// Use your own Microsoft Entra App for SSO
+    // "clientId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    // "clientSecret": "plain-text or ${env:YOUR_CLIENT_SECRET}",
+    // "objectId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    // "accessAsUserScopeId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  }
 }
 ```
 
@@ -365,20 +376,21 @@ This task is to register resources and prepare local launch information for SSO 
 
 This task is to build then upload Teams App manifest. If you specfic your own app package path, it skips building package but directly upload your own package.
 
-| Argument | Type | Required | Description |
-|--|--|--|--|
+| Argument         | Type   | Required | Description                                                                                                                                                                                                                                                              |
+| ---------------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `appPackagePath` | string | optional | Teams app package path. If undefined, Teams Toolkit will build and upload the manifest according to the template in `templates/appPackage/manifest.template.json`. If the value is a `.zip` file path, Teams Toolkit will upload the Teams app package without building. |
 
 #### Sample
+
 ```json
 {
-    "label": "Build & Upload Teams manifest",
-    "type": "teamsfx",
-    "command": "debug-prepare-manifest",
-    "args": {
-        //// Enter your own Teams app package path if using the existing Teams manifest. ////
-        // "appPackagePath": "/path/to/your/appPackage.zip"
-    },
+  "label": "Build & Upload Teams manifest",
+  "type": "teamsfx",
+  "command": "debug-prepare-manifest",
+  "args": {
+    //// Enter your own Teams app package path if using the existing Teams manifest. ////
+    // "appPackagePath": "/path/to/your/appPackage.zip"
+  }
 }
 ```
 
@@ -391,6 +403,7 @@ These tasks are standard VS Code shell tasks to execute npm commands on sub-proj
 - `problemMatcher` is used to capture the begin/end or any problem from the task output
 
 #### Sample
+
 ```json
 {
     "label": "Start services",
@@ -468,7 +481,7 @@ These tasks are standard VS Code shell tasks to execute npm commands on sub-proj
         "background": {
             "activeOnStart": true,
             "beginsPattern": "[nodemon] starting",
-            "endsPattern": "restify listening to|Bot/ME service listening at|[nodemon] app crashed"
+            "endsPattern": "app listening to|Bot/ME service listening at|[nodemon] app crashed"
         }
     },
     "presentation": {
@@ -483,25 +496,26 @@ Both old tasks and new tasks define the same F5 flow, so it's easy to upgrade ol
 
 For quick replacement, here are `tasks.json` samples that you can directly reference to overwrite the existing one.
 
-|Project Type|Project Language<br/>(JavaScript)|Project Language<br/>(TypeScript)|
-|-|-|-|
-|**Tab**<br/><ul><li>SSO Enabled</li></ul>|[tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/tab-sso/javascript/tasks.json)|[tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/tab-sso/typescript/tasks.json)|
-|**Tab**<br/><ul><li>Without SSO</li></ul>|[tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/tab/javascript/tasks.json)|[tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/tab/typescript/tasks.json)|
-|**Bot**<br/><ul><li>Notification (Restify Hosted)</li><li>Command</li><li>Workflow</li><li>Message Extension</li></ul>|[tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/bot/javascript/tasks.json)|[tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/bot/typescript/tasks.json)|
-|**Bot**<br/><ul><li>Notification (Function Hosted)</li></ul>|[tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/bot-func/javascript/tasks.json)|[tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/bot-func/typescript/tasks.json)|
-|**SPFx**|[tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/spfx/javascript/tasks.json)|[tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/spfx/typescript/tasks.json)|
+| Project Type                                                                                                           | Project Language<br/>(JavaScript)                                                                                             | Project Language<br/>(TypeScript)                                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Tab**<br/><ul><li>SSO Enabled</li></ul>                                                                              | [tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/tab-sso/javascript/tasks.json)  | [tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/tab-sso/typescript/tasks.json)  |
+| **Tab**<br/><ul><li>Without SSO</li></ul>                                                                              | [tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/tab/javascript/tasks.json)      | [tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/tab/typescript/tasks.json)      |
+| **Bot**<br/><ul><li>Notification (Express Hosted)</li><li>Command</li><li>Workflow</li><li>Message Extension</li></ul> | [tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/bot/javascript/tasks.json)      | [tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/bot/typescript/tasks.json)      |
+| **Bot**<br/><ul><li>Notification (Function Hosted)</li></ul>                                                           | [tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/bot-func/javascript/tasks.json) | [tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/bot-func/typescript/tasks.json) |
+| **SPFx**                                                                                                               | [tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/spfx/javascript/tasks.json)     | [tasks.json](https://github.com/OfficeDev/TeamsFx/blob/main/docs/vscode-extension/task-sample/spfx/typescript/tasks.json)     |
 
 Or, if you'd like to replace partial tasks, follow this mapping between old tasks and new tasks:
 
-|Old Task|New Task(s)|
-|-|-|
-|**validate local prerequisites**|<li>**[Validate & Install prerequisites](#validate--install-prerequisites)** (*teamsfx:debug-check-prerequisites*)</li><li>**[Install NPM packages](#install-npm-packages)** (*teamsfx:debug-npm-install*)</li><li>* **[Install Azure Functions binding extensions](#install-azure-functions-binding-extensions)** (*shell:dotnet ...*) - this is optional and only required if you have *api/* sub-project.</li>|
-|**start ngrok**|<li>**[Start local tunnel](#start-local-tunnel)** (*teamsfx:debug-start-local-tunnel*)</li>|
-|**prepare local environment**|<li>* **[Set up tab](#set-up-tab)** (*teamsfx:debug-set-up-tab*) - required if you have *tabs/* sub-project.</li><li>* **[Set up bot](#set-up-bot)** (*teamsfx:debug-set-up-bot*) - required if you have *bot/* sub-project.</li><li>* **[Set up SSO](#set-up-sso)** (*teamsfx:debug-set-up-sso*) - required if you enable SSO feature in your project.</li><li>**[Build & Upload Teams manifest](#build--upload-teams-manifest)** (*teamsfx:debug-prepare-manifest*)</li>|
+| Old Task                         | New Task(s)                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **validate local prerequisites** | <li>**[Validate & Install prerequisites](#validate--install-prerequisites)** (_teamsfx:debug-check-prerequisites_)</li><li>**[Install NPM packages](#install-npm-packages)** (_teamsfx:debug-npm-install_)</li><li>* **[Install Azure Functions binding extensions](#install-azure-functions-binding-extensions)** (*shell:dotnet ...*) - this is optional and only required if you have *api/\* sub-project.</li>                                                          |
+| **start ngrok**                  | <li>**[Start local tunnel](#start-local-tunnel)** (_teamsfx:debug-start-local-tunnel_)</li>                                                                                                                                                                                                                                                                                                                                                                                 |
+| **prepare local environment**    | <li>* **[Set up tab](#set-up-tab)** (*teamsfx:debug-set-up-tab*) - required if you have *tabs/_ sub-project.</li><li>_ **[Set up bot](#set-up-bot)** (_teamsfx:debug-set-up-bot_) - required if you have _bot/_ sub-project.</li><li>* **[Set up SSO](#set-up-sso)** (*teamsfx:debug-set-up-sso*) - required if you enable SSO feature in your project.</li><li>**[Build & Upload Teams manifest](#build--upload-teams-manifest)** (*teamsfx:debug-prepare-manifest\*)</li> |
 
 > Note: After replacing these tasks, update the entry task's `dependsOn` property to use new tasks as well. E.g.,
-> ``` json
->{
+>
+> ```json
+> {
 >     "version": "2.0.0",
 >     "tasks": [
 >         {
@@ -525,46 +539,58 @@ Or, if you'd like to replace partial tasks, follow this mapping between old task
 > ...
 > ```
 
-Or, if your project structure did not change too much, you can create a new empty project with all your features/components, and replace the whole `.vscode/tasks.json` file with the newly generated one. (Since the entry task label changes, you will need to update "*preLaunchTask*" property in `.vscode/launch.json` as well.)
+Or, if your project structure did not change too much, you can create a new empty project with all your features/components, and replace the whole `.vscode/tasks.json` file with the newly generated one. (Since the entry task label changes, you will need to update "_preLaunchTask_" property in `.vscode/launch.json` as well.)
 
 ## Frequently Asked Questions
+
 ### How to customize the service ports?
+
 For frontend:
+
 1. Change `portOccupancy` argument in `Validate & Install prerequisites` task.
 2. Set `baseUrl` argument in `Set up tab` task.
 
 For bot:
+
 1. Set the port value in bot service code or set the port environment variable in `bot/.env.teamsfx.local`.
 2. Change `portOccupancy` argument in `Validate & Install prerequisites` task.
 3. Change `ngrokArgs` argument in `Start local tunnel` task.
 
 For backend:
+
 1. Set the port value in the start script in `api/package.json`.
 2. Change `portOccupancy` argument in `Validate & Install prerequisites` task.
 3. If SSO is enabled, set the `REACT_APP_FUNC_ENDPOINT` environment variable in `tabs/.env.teamsfx.local`, and set the `API_ENDPOINT` environment variable in `api/.env.teamsfx.local`.
 4. If SSO is enabled and bot is included, set the `API_ENDPOINT` environment variable in `bot/.env.teamsfx.local`.
 
 For SPFx:
+
 1. Change the port value in `SPFx/config/serve.json`
 2. Change `portOccupancy` argument in `Validate & Install prerequisites` task.
-2. Change the `staticTabs.contentUrl` and `configurableTabs.configurationUrl` arguments in `templates/appPackage/manifest.template.json`.
+3. Change the `staticTabs.contentUrl` and `configurableTabs.configurationUrl` arguments in `templates/appPackage/manifest.template.json`.
 
 ### How to use the existing Microsoft Entra app for SSO?
+
 1. Set `objectId`, `clientId`, `clientSecret` and `accessAsUserScopeId` arguments in `Set up SSO` task. For `clientSecret`, use plain text or environment variable reference like `${env:CLIENT_SECRET}`.
 2. If bot is included, set the `M365_CLIENT_SECRET` environment variable in `bot/.env.teamsfx.local`.
 3. If backend is included, set the `M365_CLIENT_SECRET` environment variable in `api/.env.teamsfx.local`.
 
 ### How to use the existing bot?
+
 1. Set `botId` and `botPassword` arguments in `Set up bot` task.
 
 ### How to use my own bot messaging endpoint?
+
 1. Remove `Start local tunnel` dependency from `Start Teams App Locally` task.
 2. Remove `ngrok` option in `prerequisites` argument in `Validate & install prerequisites` task.
 3. Set the `botMessagingEndpoint` argument in `Set up bot` task.
 
 ### How to install the packages for an existing app which the package manager is not npm?
+
 If the package manager is yarn, PNPM or other tools, user can use a self-defined task instead.
+
 #### Sample
+
 ```
 {
     "label": "install packages",
@@ -575,4 +601,3 @@ If the package manager is yarn, PNPM or other tools, user can use a self-defined
     }
 }
 ```
-

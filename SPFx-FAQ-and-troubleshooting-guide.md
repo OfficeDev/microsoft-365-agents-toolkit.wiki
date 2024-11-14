@@ -6,18 +6,24 @@
 6. [Failed to deploy](#deploy)
 7. [Add web part using Yeoman SharePoint generator of mismatched version](#addWebPart)
 
-_Note:  #5 - #7 applies to TTK v5.x with local/global SPFx package selection while #1 - #4 applies to TTK v4.x before the feature deliver._
+_Note: #5 - #7 applies to TTK v5.x with local/global SPFx package selection while #1 - #4 applies to TTK v4.x before the feature deliver._
 
 ## 1. Node.js and NPM compatiblity issues<a name="compatibility"></a>
+
 The following table lists SharePoint Framework and compatible versions of common tools and libraries, according to the [SharePoint Framework compatibility page](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/compatibility#spfx-development-environment-compatibility):
 |SPFx|Node.js|NPM|TypeScript|React|
 |--------------|-----------|------------|-----------|------------|
 | 1.14 | LTS v12, LTS v14 | v5, v6 | v3.9 | v16.13.1 |
 | 1.15 | LTS v14, LTS v16 | v6, v7, v8 | v4.5 | v16.13.1 |
 | 1.16 | LTS v16.13+ | v7, v8 | v4.5 | v17.0.1 |
+| 1.17 | LTS v16.13+ | v7, v8 | v4.5 | v17.0.1 |
+| 1.18 | LTS v16, LTS v18 | v7, v8, v9 | v4.5, v4.7 | v17.0.1 |
+| 1.19 | LTS v18 | v9 | v4.5, v4.7 | v17.0.1 |
+| 1.20 | LTS v18 | v9 | v4.5, v4.7 | v17.0.1 |
 
 ### Error message
-Teams Toolkit automatically checks Node.js and NPM versions for the latest SharePoint Framework it supports (SPFx v1.16.1 as of writing). You will encounter the following errors during scaffolding if Teams Toolkit detects unsupported Node.js or NPM versions:
+
+Teams Toolkit automatically checks Node.js and NPM versions for the latest SharePoint Framework it supports (SPFx v1.20.0 as of writing). You will encounter the following errors during scaffolding if Teams Toolkit detects unsupported Node.js or NPM versions:
 
 #### SPFx.NodeVersionNotSupported
 
@@ -27,26 +33,25 @@ Teams Toolkit automatically checks Node.js and NPM versions for the latest Share
 
 ![spfx-compat-check-npm](https://github.com/OfficeDev/TeamsFx/assets/73154171/3258a205-6605-4912-a1a1-d57314c5fdef)
 
-
 #### SPFx.NpmNotFound
 
 Teams Toolkit also checks if NPM is installed.
 ![spfx-install-check-npm](https://github.com/OfficeDev/TeamsFx/assets/73154171/8da3060a-70ef-4243-911b-67920100b62d)
 
-
 ### Remediation
 
-Check your npm and Node.js version. The SharePoint Framework [v1.16.1](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-development-environment#install-nodejs) is supported on the following Node.js versions:
+Check your npm and Node.js version. The SharePoint Framework [v1.20.0](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-development-environment#install-nodejs) is supported on the following Node.js versions:
 
-- Node.js v16 LTS (v16.13.x - v16.18.x, aka: Gallium)
+- Node.js v18 LTS (aka: Hydrogen)
 
-**Corresponding npm version is v7, v8 for SPFx v1.16**. Please make sure you have the right version installed for both npm and Node.js.
+**Corresponding npm version is v8 for SPFx v1.20.0**. Please make sure you have the right version installed for both npm and Node.js.
 
 ## 2. Failure to install prerequisites<a name="prerequisites"></a>
 
 For SPFx app, Teams Toolkit uses Yeoman Generator for scaffolding. This requires both [Yeoman CLI](https://github.com/yeoman/yo) and the correct SPFx generator version to be installed.
 
 ### Error message
+
 SPFx scaffolding could fail due to unsuccessful installation of above prerequisites:
 
 #### _"We've encountered some issues when trying to install prerequisites under HOME/.fx folder"_
@@ -70,7 +75,6 @@ And uncheck these 2:
 
 In the output message in VSC, you should see the versions for Yeoman CLI and SPFx generator that Teams Toolkit supports. In this example output message, you can see that they are `4.3.0` and `1.14.0`:
 ![output](https://github.com/OfficeDev/TeamsFx/assets/73154171/627b5a2f-fafb-4d93-bd84-33a139e35945)
-
 
 In the following, navigate to **your applicable scenario**:
 
@@ -115,7 +119,7 @@ npm install @microsoft/generator-sharepoint@1.14 -g
 You can continue with your currently installed version but please note that some of the latest features might not be supported in Teams Toolkit.
 
 2. If the global version is lower than supported
-Install the SPFx generator version that Teams Toolkit supports, say `1.14`:
+   Install the SPFx generator version that Teams Toolkit supports, say `1.14`:
 
 ```sh
 npm install @microsoft/generator-sharepoint@1.14 -g
@@ -157,35 +161,39 @@ Please follow the instructions here to continue:
   }
 }
 ```
-Note: Replace `SPFx_version` with the SPFx version used in your project.
 
+Note: Replace `SPFx_version` with the SPFx version used in your project.
 
 ## 3. Failed to scaffold<a name="scaffold"></a>
 
 ### Error message
+
 Project creation failed. A possible reason could be from Yeoman SharePoint Generator.
 
 ### Remediation
-- Check SPFx development environment compatibility.    
-  1. Check Node version by running the following command    
-      ```
-      node --version
-      ```
+
+- Check SPFx development environment compatibility.
+  1. Check Node version by running the following command
+     ```
+     node --version
+     ```
   2. Check NPM version by running the following command
-      ```
-      npm --version
-      ```
+     ```
+     npm --version
+     ```
   3. Check whether the version of Node and NPM are compatibile with the latest SPFx according to [SharePoint Framework compatibility page](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/compatibility#spfx-development-environment-compatibility) and upgrade Node or NPM if needed.
 - Or you could try to set up global SPFx development environment by following [Set up your SharePoint Framework development environment](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-development-environment#install-nodejs) and choose to scaffold using the globally installed packages.
 
 ## 2. Failed to import existing SPFx solution<a name="import"></a>
 
 ### Error message
+
 Failed to retrieve existing SPFx solution information. Please make sure your SPFx solution is valid.
 
 ### Remediation
 
-- Check your existing SPFx solution is valid with standard project folder structure. 
+- Check your existing SPFx solution is valid with standard project folder structure.
+
   1. Check your web part(s) is(are) located at `.\src\webparts` folder under your selected solution folder.
 
   2. Check your web part(s) manifest file is(are) located at `.\src\webparts\{webpartName}\{webpartName}WebPart.manifest.json`.
@@ -194,18 +202,19 @@ Failed to retrieve existing SPFx solution information. Please make sure your SPF
 
      **id** - The property will be used as `entityId` to construct `staticTabs` in Teams manifest file.
 
-     **preconfiguredEntries** - The property (_preconfiguredEntries[0].title.default_) will be used as `name` to construct `staticTabs` in Teams manifest file. 
+     **preconfiguredEntries** - The property (_preconfiguredEntries[0].title.default_) will be used as `name` to construct `staticTabs` in Teams manifest file.
 
 - Or you could try to migrate your SPFx solution manually following [Integrate Teams Toolkit with an existing SPFx solution](https://github.com/OfficeDev/TeamsFx/wiki/Integrate-Teams-Toolkit-with-an-existing-SPFx-solution).
 
 ## 4. Failed to deploy<a name="deploy"></a>
 
 ### Error message
+
 Failed to deploy due to lint errors in gulp bundle task. Example:
 
 ```
 (×) Error: cli/runNpxCommand failed.
-  (×) Error: Script ('npx gulp bundle --ship --no-color') execution error: Warning - lint - src/webparts/helloworld/HelloworldWebPart.ts(95,32): error @typescript-eslint/no-explicit-any: Unexpected any. Specify a different type. 
+  (×) Error: Script ('npx gulp bundle --ship --no-color') execution error: Warning - lint - src/webparts/helloworld/HelloworldWebPart.ts(95,32): error @typescript-eslint/no-explicit-any: Unexpected any. Specify a different type.
 ```
 
 ### Remediation
@@ -219,13 +228,14 @@ You'll need to fix the lint errors or disable related lint rules to continue.
 To add additional web part in an existing SPFx solution, it is recommended to keep the version of @microsoft/generator that will be use to add web part and the solution version consistent to avoid any further build errors.
 
 ### Remediation
-- Set up global SPFx dev dependencies     
+
+- Set up global SPFx dev dependencies
   1. Check the version of your SPFx solution. You could find it from the value of "version" in `src/.yo-rc.json`.
   2. Install Yeoman SharePoint generator of your solution version
-      ```
-      npm install @microsoft/generator-sharepoint@{version} --global
-      ```
-      Note: if you don't have Yeoman installed before, you also need to install Yeoman following [Install Yeoman](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-development-environment#install-yeoman)
+     ```
+     npm install @microsoft/generator-sharepoint@{version} --global
+     ```
+     Note: if you don't have Yeoman installed before, you also need to install Yeoman following [Install Yeoman](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-development-environment#install-yeoman)
   3. Use Teams Toolkit to add web part.
 - Or you could continue adding SPFx web part using current Sharepoint generator package and upgrade SPFx solution after the web part is added.
   1. Choose "continue" when prompting to confirm whether to add web part using package of mismatched version.
@@ -234,110 +244,8 @@ To add additional web part in an existing SPFx solution, it is recommended to ke
      2. Upgrade the project to the new version.
         1. You could find the new version from the value of dependencies (for example: the version of @microsoft/sp-core-library)in `src/package.json`.
         2. Run upgrade command.
-            ```
-            m365 spfx project upgrade --toVersion {version} --output md > "upgrade-report.md"
-            ```  
-            You could learn more about this command from [spfx project upgrade](https://pnp.github.io/cli-microsoft365/cmd/spfx/project/project-upgrade)     
+           ```
+           m365 spfx project upgrade --toVersion {version} --output md > "upgrade-report.md"
+           ```
+           You could learn more about this command from [spfx project upgrade](https://pnp.github.io/cli-microsoft365/cmd/spfx/project/project-upgrade)
         3. Follow the steps in the generated report to upgrade the project.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

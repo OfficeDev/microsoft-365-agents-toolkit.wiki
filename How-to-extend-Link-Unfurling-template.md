@@ -12,7 +12,7 @@ Switch to another user account. Without installing this app, paste the link "htt
 
 ## How to add link unfurling cache in Teams
 
-This template removes cache by default to provide convenience for debug. To add cache, ***REMOVE*** following JSON part from adaptive card in `linkUnfurlingApp.ts` (`linkUnfurlingApp.js`):
+This template removes cache by default to provide convenience for debug. To add cache, **_REMOVE_** following JSON part from adaptive card in `linkUnfurlingApp.ts` (`linkUnfurlingApp.js`):
 
 ```ts
 suggestedActions: {
@@ -35,9 +35,10 @@ The supported types for Zero Install Link Unfurling are "result" and "auth" and 
 ![zeroInstallAuth](https://github.com/OfficeDev/TeamsFx/assets/11220663/620b8dd0-8003-4fda-9865-ac94d212972e)
 
 For card with type "auth", the Teams client strips away any action buttons from the card, and adds a sign in action button. Please refer to [zero install link unfurling document](https://learn.microsoft.com/microsoftteams/platform/messaging-extensions/how-to/link-unfurling?tabs=desktop%2Cjson%2Climitations#zero-install-for-link-unfurling) for more details.
+
 ## How to add stage view
 
-Stage View is a full screen UI component that you can invoke to surface your web content. You can turn URLs into a tab using an Adaptive Card and Chat Services. 
+Stage View is a full screen UI component that you can invoke to surface your web content. You can turn URLs into a tab using an Adaptive Card and Chat Services.
 
 Collaborative Stage View is an enhancement to Stage View that allows users to engage with your app content in a new Teams window. When a user opens Collaborative Stage View from an Adaptive Card, the app content pops-out in a new Teams window instead of the default Stage View modal.
 
@@ -60,10 +61,11 @@ In `appPackage/manifest.json`, update `validDomains` section.
 ```
 
 ### Step 2: Add route for `/tab`
+
 For typescript and javascript template, in `src/index.ts` (`src/index.js`), add following code.
 
 ```ts
-server.get("/tab", async (req, res) => {
+expressApp.get("/tab", async (req, res) => {
   const body = `<!DOCTYPE html>
   <html lang="en">
   
@@ -73,14 +75,16 @@ server.get("/tab", async (req, res) => {
   
   </html>`;
   res.writeHead(200, {
-    'Content-Length': Buffer.byteLength(body),
-    'Content-Type': 'text/html'
+    "Content-Length": Buffer.byteLength(body),
+    "Content-Type": "text/html",
   });
   res.write(body);
   res.end();
 });
 ```
+
 For c# template, in `Controllers/`, add a new `TabController`:
+
 ```csharp
 [Route("tab")]
 [ApiController]
@@ -109,26 +113,29 @@ For local debug:
 If it's typescript or javascript template, update action `file/createOrUpdateEnvironmentFile` in `teamsapp.local.yml`, add `TEAMS_APP_ID` and `BOT_DOMAIN` to env.
 
 ```yaml
-  - uses: file/createOrUpdateEnvironmentFile # Generate runtime environment variables
-    with:
-      target: ./.localConfigs
-      envs:
-        BOT_ID: ${{BOT_ID}}
-        BOT_PASSWORD: ${{SECRET_BOT_PASSWORD}}
-        TEAMS_APP_ID: ${{TEAMS_APP_ID}}
-        BOT_DOMAIN: ${{BOT_DOMAIN}}
+- uses: file/createOrUpdateEnvironmentFile # Generate runtime environment variables
+  with:
+    target: ./.localConfigs
+    envs:
+      BOT_ID: ${{BOT_ID}}
+      BOT_PASSWORD: ${{SECRET_BOT_PASSWORD}}
+      TEAMS_APP_ID: ${{TEAMS_APP_ID}}
+      BOT_DOMAIN: ${{BOT_DOMAIN}}
 ```
+
 If it's c# template, update action `file/createOrUpdateJsonFile` in `teamsapp.local.yml`, add `TEAMS_APP_ID` and `BOT_DOMAIN` to `appsettings.json`.
+
 ```yaml
-  - uses: file/createOrUpdateJsonFile
-    with:
-      target: ./appsettings.Development.json
-      appsettings:
-        BOT_ID: ${{BOT_ID}}
-        BOT_PASSWORD: ${{SECRET_BOT_PASSWORD}}
-        TEAMS_APP_ID: ${{TEAMS_APP_ID}}
-        BOT_DOMAIN: ${{BOT_DOMAIN}}
+- uses: file/createOrUpdateJsonFile
+  with:
+    target: ./appsettings.Development.json
+    appsettings:
+      BOT_ID: ${{BOT_ID}}
+      BOT_PASSWORD: ${{SECRET_BOT_PASSWORD}}
+      TEAMS_APP_ID: ${{TEAMS_APP_ID}}
+      BOT_DOMAIN: ${{BOT_DOMAIN}}
 ```
+
 For remote:
 
 Update `infra/azure.parameters.json`. Add following to `parameters`:
@@ -142,7 +149,7 @@ Update `infra/azure.parameters.json`. Add following to `parameters`:
 Add following to `infra/azure.bicep` (if it's c# template, remove line `WEBSITE_NODE_DEFAULT_VERSION: '~18'`):
 
 ```bicep
-param teamsAppId string 
+param teamsAppId string
 
 resource webAppSettings 'Microsoft.Web/sites/config@2022-09-01' = {
   parent: webApp
@@ -172,6 +179,7 @@ In `src/adaptiveCards/helloWorldCard.json` or `Resources/helloWorldCard.json`, u
         }
       ],
 ```
+
 For typescript or javascript templates:
 
 Run `npm install adaptive-expressions adaptivecards-templating` to install the package for adaptivecards templating.
@@ -179,15 +187,14 @@ Run `npm install adaptive-expressions adaptivecards-templating` to install the p
 In `src/linkUnfurlingApp.ts` (`src/linkUnfurlingApp.js`), update variable `attachment` to be following.
 
 ```ts
-    const template = new ACData.Template(helloWorldCard);
-    const card = template.expand({
-      $root: {
-        url: process.env.BOT_DOMAIN,
-        appId: process.env.TEAMS_APP_ID
-      },
-    });
-    const attachment = { ...CardFactory.adaptiveCard(card), preview: previewCard };
-
+const template = new ACData.Template(helloWorldCard);
+const card = template.expand({
+  $root: {
+    url: process.env.BOT_DOMAIN,
+    appId: process.env.TEAMS_APP_ID,
+  },
+});
+const attachment = { ...CardFactory.adaptiveCard(card), preview: previewCard };
 ```
 
 For c# templates:
@@ -195,6 +202,7 @@ For c# templates:
 run `dotnet add package AdaptiveCards.Templating` to install the package for adaptivecards templating.
 
 Update `Config.cs`:
+
 ```csharp
     public class ConfigOptions
     {
@@ -204,7 +212,9 @@ Update `Config.cs`:
         public string BOT_DOMAIN { get; set; }
     }
 ```
+
 Update `LinkUnfurlingApp` class:
+
 ```csharp
     private readonly ConfigOptions _config;
 
@@ -213,14 +223,18 @@ Update `LinkUnfurlingApp` class:
         _config = config;
     }
 ```
+
 Update variable `adaptiveCard` to be following:
+
 ```csharp
         var data = new { url = _config.BOT_DOMAIN, appId = _config.TEAMS_APP_ID };
         var template = new AdaptiveCards.Templating.AdaptiveCardTemplate(adaptiveCardJson);
 
         var adaptiveCard =AdaptiveCard.FromJson(template.Expand(data)).Card;
 ```
+
 Update `program.cs`:
+
 ```csharp
     builder.Services.AddTransient<IBot>(sp => new LinkUnfurlingApp(config));
 ```
@@ -245,7 +259,6 @@ Please refer to [Stage view document](https://learn.microsoft.com/microsoftteams
 
 ### Step 4: Update adaptive card for collaborative stage view
 
-
 In `src/adaptiveCards/helloWorldCard.json` or `Resources/helloWorldCard.json`, update `actions` to be following.
 
 ```json
@@ -269,6 +282,7 @@ In `src/adaptiveCards/helloWorldCard.json` or `Resources/helloWorldCard.json`, u
         }
       ],
 ```
+
 For typescript or javascript templates:
 
 Run `npm install @microsoft/adaptivecards-tools` to install the package for adaptivecards templating.
@@ -276,12 +290,14 @@ Run `npm install @microsoft/adaptivecards-tools` to install the package for adap
 In `src/linkUnfurlingApp.ts` (`src/linkUnfurlingApp.js`), update variable `attachment` to be following.
 
 ```ts
-    const data = { url: process.env.BOT_DOMAIN, appId: process.env.TEAMS_APP_ID };
+const data = { url: process.env.BOT_DOMAIN, appId: process.env.TEAMS_APP_ID };
 
-    const renderedCard = AdaptiveCards.declare(helloWorldCard).render(data);
+const renderedCard = AdaptiveCards.declare(helloWorldCard).render(data);
 
-    const attachment = { ...CardFactory.adaptiveCard(renderedCard), preview: previewCard };
-
+const attachment = {
+  ...CardFactory.adaptiveCard(renderedCard),
+  preview: previewCard,
+};
 ```
 
 For c# templates:
@@ -289,6 +305,7 @@ For c# templates:
 run `dotnet add package AdaptiveCards.Templating` to install the package for adaptivecards templating.
 
 Update `Config.cs`:
+
 ```csharp
     public class ConfigOptions
     {
@@ -298,7 +315,9 @@ Update `Config.cs`:
         public string BOT_DOMAIN { get; set; }
     }
 ```
+
 Update `LinkUnfurlingApp` class:
+
 ```csharp
     private readonly ConfigOptions _config;
 
@@ -307,14 +326,18 @@ Update `LinkUnfurlingApp` class:
         _config = config;
     }
 ```
+
 Update variable `adaptiveCard` to be following:
+
 ```csharp
         var data = new { url = _config.BOT_DOMAIN, appId = _config.TEAMS_APP_ID };
         var template = new AdaptiveCards.Templating.AdaptiveCardTemplate(adaptiveCardJson);
 
         var adaptiveCard =AdaptiveCard.FromJson(template.Expand(data)).Card;
 ```
+
 Update `program.cs`:
+
 ```csharp
     builder.Services.AddTransient<IBot>(sp => new LinkUnfurlingApp(config));
 ```
@@ -328,6 +351,7 @@ Opening collaborative stage view from Adaptive card:
 ![collabStageView](https://github.com/OfficeDev/TeamsFx/assets/25220706/6f685491-1459-4f3b-9db9-fbe0d01b73f9)
 
 Please refer to [Collaborative Stage View](https://learn.microsoft.com/en-us/microsoftteams/platform/tabs/tabs-link-unfurling#collaborative-stage-view) for more details.
+
 ## How to add task module (Teams)
 
 Once your link is unfurled into an Adaptive Card and sent in conversation, you can use Task modules to create modal pop-up experiences in your Teams application. Follow the instructions below to add task module in your link unfurling app.
@@ -395,7 +419,9 @@ For typescript template, in `src/linkUnfurlingApp.ts`, add following method to `
     };
   }
 ```
+
 For javascript template, in `src/linkUnfurlingApp.js`, add following method to `LinkUnfurlingApp` class.
+
 ```js
   handleTeamsTaskModuleFetch(context, taskModuleRequest) {
     return {
@@ -432,7 +458,9 @@ For javascript template, in `src/linkUnfurlingApp.js`, add following method to `
     };
   }
 ```
+
 For c# template, in `LinkUnfurling/LinkUnfurlingApp.cs`, add following method to `LinkUnfurlingApp` class.
+
 ```cs
    protected override Task<TaskModuleResponse> OnTeamsTaskModuleFetchAsync(ITurnContext<IInvokeActivity> turnContext, TaskModuleRequest taskModuleRequest, CancellationToken cancellationToken)
     {
@@ -483,9 +511,11 @@ For c# template, in `LinkUnfurling/LinkUnfurlingApp.cs`, add following method to
         });
     }
 ```
+
 ### Step 3: Add `handleTeamsTaskModuleSubmit` function in handler
 
 For typescript template, in `src/linkUnfurlingApp.ts`, add following method to `LinkUnfurlingApp` class.
+
 ```ts
   public async handleTeamsTaskModuleSubmit(context: TurnContext, taskModuleRequest: TaskModuleRequest): Promise<TaskModuleResponse> {
     return {
@@ -496,7 +526,9 @@ For typescript template, in `src/linkUnfurlingApp.ts`, add following method to `
     };
   }
 ```
+
 For javascript template, in `src/linkUnfurlingApp.js`, add following method to `LinkUnfurlingApp` class.
+
 ```js
   handleTeamsTaskModuleSubmit(context, taskModuleRequest) {
     return {
@@ -507,7 +539,9 @@ For javascript template, in `src/linkUnfurlingApp.js`, add following method to `
     };
   }
 ```
+
 For c# template, in `LinkUnfurling/LinkUnfurlingApp.cs`, add following method to `LinkUnfurlingApp` class.
+
 ```cs
     protected override Task<TaskModuleResponse> OnTeamsTaskModuleSubmitAsync(ITurnContext<IInvokeActivity> turnContext, TaskModuleRequest taskModuleRequest, CancellationToken cancellationToken)
     {
@@ -521,6 +555,7 @@ For c# template, in `LinkUnfurling/LinkUnfurlingApp.cs`, add following method to
         });
     }
 ```
+
 In Teams, the adaptive card will be like:
 
 ![taskModule](https://github.com/OfficeDev/TeamsFx/assets/11220663/eec7cf9b-d134-4f76-badf-c3fe312e8655)
@@ -601,7 +636,9 @@ For typescript template, in `src/linkUnfurlingApp.ts`, add following method to `
     return res;
   }
 ```
+
 For javascript template, in `src/linkUnfurlingApp.js`, add following method to `LinkUnfurlingApp` class.
+
 ```js
   onAdaptiveCardInvoke(context, invokeValue) {
     const card = {
@@ -622,7 +659,9 @@ For javascript template, in `src/linkUnfurlingApp.js`, add following method to `
     return res;
   }
 ```
+
 For c# template, in `LinkUnfurling/LinkUnfurlingApp.cs`, add following method to `LinkUnfurlingApp` class.
+
 ```cs
     protected override Task<AdaptiveCardInvokeResponse> OnAdaptiveCardInvokeAsync(ITurnContext<IInvokeActivity> turnContext, AdaptiveCardInvokeValue invokeValue, CancellationToken cancellationToken)
     {
@@ -649,6 +688,7 @@ For c# template, in `LinkUnfurling/LinkUnfurlingApp.cs`, add following method to
         return Task.FromResult(response);
     }
 ```
+
 In Teams, the adaptive card will be like:
 
 ![cardAction](https://github.com/OfficeDev/TeamsFx/assets/11220663/5019a59f-4707-42d8-8bc3-9fdf2981b8fa)
@@ -660,15 +700,19 @@ Click `card action` button, the adaptive card will be updated to be following:
 Please refer to [Universal actions document](https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/cards/universal-actions-for-adaptive-cards/overview) for more details.
 
 ## How to Extend this template with Notification, Command and Workflow bot.
+
 The Notification, Command and Workflow Bot are scenario templates provided by Teams Toolkit. These templates have similar structure. This guide takes Notification Bot as an example.
 
 ### Step 1: Create a Notification Bot template using Teams Toolkit.
+
 Select the Teams Toolkit icon on the left in the VS Code toolbar. Choose "Create a New App"->"Bot"->"Chat Notification Message". Wait for the download complete.
 
 ### Step 2: Update source code.
+
 Copy all methods from `src/linkUnfurlingApp.ts` class to Notification Bot's empty `TeamsActivityHandler` in `src/teamsBot.ts`.
 
 ### Step 3: Update manifest.
+
 Copy `composeExtension` section in your `appPackage/manifest.json`
 to Notification bot's `appPackage/manifest.json`.
 
