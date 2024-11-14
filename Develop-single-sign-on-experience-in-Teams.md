@@ -140,29 +140,29 @@ With all changes above, your environment is ready and can update your code to ad
 
 For non-React tab app, following is a basic sample for getting SSO token with vanilla JavaScript.
 
-    ```js
-    function getSSOToken() {
-      return new Promise((resolve, reject) => {
-        microsoftTeams.authentication
-          .getAuthToken()
-          .then((token) => {
-            resolve(token);
-          })
-          .catch((error) => {
-            alert(error);
-            reject("Error getting token: " + error);
-          });
+```js
+function getSSOToken() {
+  return new Promise((resolve, reject) => {
+    microsoftTeams.authentication
+      .getAuthToken()
+      .then((token) => {
+        resolve(token);
+      })
+      .catch((error) => {
+        alert(error);
+        reject("Error getting token: " + error);
       });
-    }
+  });
+}
 
-    function getBasicUserInfo() {
-      getSSOToken().then((ssoToken) => {
-        const tokenObj = JSON.parse(window.atob(ssoToken.split(".")[1]));;
-        console.log(`username: ${tokenObj.name}`);
-        console.log(`user email: ${tokenObj.preferred_username}`);
-      });
-    }
-    ```
+function getBasicUserInfo() {
+  getSSOToken().then((ssoToken) => {
+    const tokenObj = JSON.parse(window.atob(ssoToken.split(".")[1]));
+    console.log(`username: ${tokenObj.name}`);
+    console.log(`user email: ${tokenObj.preferred_username}`);
+  });
+}
+```
 
 #### React
 
