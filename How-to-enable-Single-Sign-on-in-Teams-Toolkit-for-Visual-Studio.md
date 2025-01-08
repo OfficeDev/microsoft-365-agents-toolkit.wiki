@@ -29,42 +29,40 @@ For Teams Tab Application
     You need to set correct Redirect Uris into "identifierUris" for successfully identify this app.
 
     Example for TeamsFx Tab template
-    ```
+    ```json
     "identifierUris":[
       "api://${{TAB_DOMAIN}}/${{AAD_APP_CLIENT_ID}}"
     ]
     ```
  
-    2. "replyUrlsWithType": List of registered redirect_uri values that Microsoft Entra will accept as destinations when returning tokens.
-    [HelpLink.](https://learn.microsoft.com/en-us/azure/active-directory/develop/reference-app-manifest#replyurlswithtype-attribute)
-    You need to set necessary Redirect Uris into "replyUrlsWithType" for successfully returning token.
+    2. "web"/"spa": List of registered redirect_uri values that Microsoft Entra will accept as destinations when returning tokens.
+    [HelpLink.](https://learn.microsoft.com/en-us/entra/identity-platform/reference-microsoft-graph-app-manifest#web-attribute)
+    You need to set necessary Redirect Uris into "web"/"spa" for successfully returning token.
     For example:
-    ```
-    "replyUrlsWithType":[
-      {
-        "url": "${{TAB_ENDPOINT}}/auth-end.html",
-        "type": "Web"
-      }
-    ]
+    ```json
+    "web": {
+      "redirectUris": [
+        "${{TAB_ENDPOINT}}/auth-end.html"
+      ],
+      "implicitGrantSettings": {}
+    }
     ```
     > Note: You can use `${{ENV_NAME}}` to reference variables in `{{TEAMSAPP_FOLDER}}/env/.env.{TEAMSFX_ENV}`.
 
     Example for TeamsFx Tab template
-    ```
-    "replyUrlsWithType":[
-      {
-        "url": "${{TAB_ENDPOINT}}/auth-end.html",
-        "type": "Web"
-      },
-      {
-        "url": "${{TAB_ENDPOINT}}/auth-end.html?clientId=${{AAD_APP_CLIENT_ID}}",
-        "type": "Spa"
-      },
-      {
-        "url": "${{TAB_ENDPOINT}}/blank-auth-end.html",
-        "type": "Spa"
-      }
-    ]
+    ```json
+    "web": {
+      "redirectUris": [
+        "${{TAB_ENDPOINT}}/auth-end.html"
+      ],
+      "implicitGrantSettings": {}
+    },
+    "spa": {
+      "redirectUris": [
+        "${{TAB_ENDPOINT}}/auth-end.html?clientId=${{AAD_APP_CLIENT_ID}}",
+        "${{TAB_ENDPOINT}}/blank-auth-end.html"
+      ]
+    }
     ```
    3. "name": Replace the value with your expected Microsoft Entra app name.
 
@@ -359,27 +357,27 @@ For Teams Bot Applications
     ```
     > Note: You can use use `${{ENV_NAME}}` to reference variables in `{{TEAMSAPP_FOLDER}}/env/.env.{TEAMSFX_ENV}`.
 
-   2. "replyUrlsWithType": List of registered redirect_uri values that Microsoft Entra will accept as destinations when returning tokens.[HelpLink.](https://learn.microsoft.com/en-us/azure/active-directory/develop/reference-app-manifest#replyurlswithtype-attribute) You need to set necessary Redirect Uris into "replyUrlsWithType" for successfully returning token.
+   2. "web"/"spa": List of registered redirect_uri values that Microsoft Entra will accept as destinations when returning tokens.[HelpLink.](https://learn.microsoft.com/en-us/entra/identity-platform/reference-microsoft-graph-app-manifest#web-attribute) You need to set necessary Redirect Uris into "web"/"spa" for successfully returning token.
     
     For example:
-    ```
-    "replyUrlsWithType":[
-      {
-        "url": "https://${{BOT_DOMAIN}}/bot-auth-end.html",
-        "type": "Web"
-      }
-    ]
+    ```json
+    "web": {
+      "redirectUris": [
+        "https://${{BOT_DOMAIN}}/bot-auth-end.html"
+      ],
+      "implicitGrantSettings": {}
+    }
     ```
     > Note: You can use use `${{ENV_NAME}}` to reference envs in `{{TEAMSAPP_FOLDER}}/env/.env.{TEAMSFX_ENV}`.
 
     Example for TeamsFx Bot template
-    ```
-    "replyUrlsWithType":[
-      {
-      "url": "https://${{BOT_DOMAIN}}/bot-auth-end.html",
-      "type": "Web"
-      }
-    ]
+    ```json
+    "web": {
+      "redirectUris": [
+        "https://${{BOT_DOMAIN}}/bot-auth-end.html"
+      ],
+      "implicitGrantSettings": {}
+    }
     ```
 
    3. "name": Replace the value with your expected Microsoft Entra app name.
