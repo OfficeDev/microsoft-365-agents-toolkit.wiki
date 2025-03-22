@@ -1919,6 +1919,8 @@ The guide provides a comprehensive overview, input validation rules, output spec
 4. **Resolve Test Tool:**
    - Install Teams App Test Tool and manage versioning.
 
+5. **Resolve NodeJS:**
+   - Check and Install NodeJS if not installed.
 ---
 
 ## Syntax:
@@ -1956,6 +1958,8 @@ with:
   testTool:
     version: "1.0.0"
     symlinkDir: "/path/to/symlink"
+  nodejs:
+    symlinkDir: "/path/to/symlink"
 ```
 
 ### Input Parameters
@@ -1972,6 +1976,8 @@ with:
 - **testTool**:
   - **version** (required, string/integer): Specifies the version number of Teams App Test Tool.
   - **symlinkDir** (required, string): Directory path for symlinked binaries for the Teams App Test Tool.
+- **nodejs**:
+  - **symlinkDir** (required, string): Directory path for symlinked binaries for the NodeJS.
 
 ---
 
