@@ -97,7 +97,7 @@ For Teams Tab Application
     }
     ```
  
-3. Update `{{TEAMSAPP_FOLDER}}/teamsapp.yml` and `{{TEAMSAPP_FOLDER}}/teamsapp.local.yml`
+3. Update `{{TEAMSAPP_FOLDER}}/m365agents.yml` and `{{TEAMSAPP_FOLDER}}/m365agents.local.yml`
   Microsoft Entra related changes and configs needs to be added into your `yml` files:
     - add `aadApp/create` under `provision`:
       For creating new Microsoft Entra apps used for SSO.
@@ -115,7 +115,7 @@ For Teams Tab Application
 
     Example for TeamsFx Tab template
     
-    In both `{{TEAMSAPP_FOLDER}}/teamsapp.yml` and `{{TEAMSAPP_FOLDER}}/teamsapp.local.yml` files:
+    In both `{{TEAMSAPP_FOLDER}}/m365agents.yml` and `{{TEAMSAPP_FOLDER}}/m365agents.local.yml` files:
     - Add following lines under `provision` to create Microsoft Entra app.
       ```
       - uses: aadApp/create
@@ -142,7 +142,7 @@ For Teams Tab Application
       ```
       > Note: Replace the value of `manifestPath` with the relative path of Microsoft Entra app manifest noted in step 1. For example, `./aad.manifest.json`
 
-    In `{{TEAMSAPP_FOLDER}}/teamsapp.local.yml` only:
+    In `{{TEAMSAPP_FOLDER}}/m365agents.local.yml` only:
     - Add following lines under `provision` to add Microsoft Entra related configs to local debug service.
       ```
         - uses: file/createOrUpdateJsonFile
@@ -430,7 +430,7 @@ For Teams Bot Applications
     ]
     ```
 
-3. Update `{{TEAMSAPP_FOLDER}}/teamsapp.yml` and `{{TEAMSAPP_FOLDER}}/teamsapp.local.yml` files:
+3. Update `{{TEAMSAPP_FOLDER}}/m365agents.yml` and `{{TEAMSAPP_FOLDER}}/m365agents.local.yml` files:
    Microsoft Entra related changes and configs needs to be added into your `yml` files:
     - add `aadApp/create` under `provision`:
       For creating new Microsoft Entra apps used for SSO.
@@ -447,7 +447,7 @@ For Teams Bot Applications
 
    Example for TeamsFx Bot template
 
-   In both `{{TEAMSAPP_FOLDER}}/teamsapp.yml` and `{{TEAMSAPP_FOLDER}}/teamsapp.local.yml` files:
+   In both `{{TEAMSAPP_FOLDER}}/m365agents.yml` and `{{TEAMSAPP_FOLDER}}/m365agents.local.yml` files:
     - Add following lines under `provision` to create Microsoft Entra app.
       ```
       - uses: aadApp/create
@@ -475,7 +475,7 @@ For Teams Bot Applications
       > Note: Replace the value of "manifestPath" with the relative path of Microsoft Entra app manifest noted in step 1.
             For example, './aad.manifest.json'
 
-   In `{{TEAMSAPP_FOLDER}}/teamsapp.local.yml` only:
+   In `{{TEAMSAPP_FOLDER}}/m365agents.local.yml` only:
     - Update `file/createOrUpdateJsonFile` under `provision` to add Microsoft Entra related configs to local debug service.
       ```
       # Generate runtime appsettings to JSON file
