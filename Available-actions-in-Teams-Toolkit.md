@@ -2875,6 +2875,100 @@ Here is a list of potential errors that could occur, along with their explanatio
    - **Reason**: These are generic error classes. If the error is caught as a `UserError` or `SystemError`, it means something went wrong that needs further investigation.
    - **Solution**: Check the error message and logs for more details. Ensure all provided inputs and execution context are correct.
 
+# devChannel/create
+This action will create a sandboxed team and channel for app development and testing.
+
+## Overview
+The `devChannel/create` action is used to create a sandboxed team and channel for app development and testing. The app will be installed in this channel, and it's limited by Sensitivity Label configured in Teams Admin Center. When sideload app uploading is disabled, you can leverage this feature to test your app.
+
+## Syntax:
+```
+  - uses: devChannel/create
+    with:
+      teamName: "App Development" # The name of the team in which to create the channel.
+      channelName: "{{appName}} App testing" # The default name for the channel.
+      description: "Team created via Microsoft 365 Agents Toolkit for development" # Optional team description.
+    writeToEnvironmentFile:
+      channelId: CHANNEL_ID # The ID of the created channel.
+      teamId: TEAM_ID # The ID of the team in which the channel was created.
+      channelWebUrl: CHANNEL_WEB_URL # A hyperlink to open Teams client
+```
+## Input Validation Rules
+The `devChannel/create` action accepts a set of input parameters defined within a `with` object. These parameters and their validation rules are as follows:
+
+- **teamName**:
+  - **Type**: `string`
+  - **Description**: The name of the team in which to create the channel.
+  - **Validation**: Must be a non-empty string.
+
+- **channelName**:
+  - **Type**: `string`
+  - **Description**: The default name for the channel.
+  - **Validation**: Must be a non-empty string.
+
+- **description**:
+  - **Type**: `string`
+  - **Description**: Optional team description.
+  - **Validation**: Must be a non-empty string.
+
+### Example Input
+```yaml
+with:
+  teamName: "App Development"
+  channelName: "MyTestApp App testing"
+```
+
+## Output Specification
+The outputs of the `devChannel/create` action are defined in the `writeToEnvironmentFile` object. This object specifies where to write the results of the update.
+
+### Example Output Configuration (YAML)
+
+```yaml
+    writeToEnvironmentFile:
+      channelId: CHANNEL_ID # The ID of the created channel.
+      teamId: TEAM_ID # The ID of the team in which the channel was created.
+      channelWebUrl: CHANNEL_WEB_URL # A hyperlink to open Teams client
+```
+
+# devChannel/installApp
+This action will sideload your app package into sandbox channel, then you can interact with your app.
+
+## Overview
+The `devChannel/installApp` action is used to sideload your app package into sandbox channel, then you can interact with your app. Usually the channel was created by `devChannel/create` action.
+
+## Syntax:
+```
+  - uses: devChannel/installApp
+    with:
+      teamId: ${{TEAM_ID}}
+      channelId: ${{CHANNEL_ID}}
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+```
+## Input Validation Rules
+The `devChannel/installApp` action accepts a set of input parameters defined within a `with` object. These parameters and their validation rules are as follows:
+
+- **teamName**:
+  - **teamId**: `string`
+  - **Description**: The team id.
+  - **Validation**: Must be a non-empty string.
+
+- **channelId**:
+  - **Type**: `string`
+  - **Description**: The channel id.
+  - **Validation**: Must be a non-empty string.
+
+- **appPackagePath**:
+  - **Type**: `string`
+  - **Description**: Relative path to your app package.
+  - **Validation**: Must not be null or empty and must point to an existing file.
+
+### Example Input
+```yaml
+    with:
+      teamId: ${{TEAM_ID}}
+      channelId: ${{CHANNEL_ID}}
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+```
 
 # General Errors
 
