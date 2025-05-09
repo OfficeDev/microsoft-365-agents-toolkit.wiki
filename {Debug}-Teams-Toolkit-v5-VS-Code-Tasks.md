@@ -17,6 +17,7 @@ Aligning with the official VS Code schema, the `tasks.json` contains **`tasks`**
 | **Deploy**<br>(*teamsfx:deploy*)| Build project. |
 | **Start application**<br>(*shell:npm run ...*) | Launch all local services. |
 | **Launch desktop client** | Launch Teams desktop client. |
+| **Sideload App to channel** | Sideload app into Teams channel. |
 
 > Note: Depend on your project type, your `tasks.json` may contain a subset of above tasks.
 >
@@ -412,4 +413,25 @@ This task is to launch Teams desktop client.
         "url": "teams.microsoft.com/l/app/${{local:TEAMS_APP_ID}}?installAppPackage=true"
     }
 }
+```
+### Sideload App to channel
+
+This task is to sideload an app package into a Teams team and channel.
+
+| Arguments | Type | Required | Description |
+|--|--|--|--|
+| env            | string | required | By default it would be 'sandbox' |
+| appPackagePath            | string | required | The relative path to app package |
+
+#### Sample
+```json
+        {
+            "label": "Sideload App to channel",
+            "type": "teamsfx",
+            "command": "install-app",
+            "args": {
+                "env": "sandbox",
+                "appPackagePath": "${workspaceFolder}/appPackage/build/appPackage.sandbox.zip",
+            }
+        }
 ```
