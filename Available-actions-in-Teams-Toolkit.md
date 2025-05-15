@@ -2879,7 +2879,7 @@ Here is a list of potential errors that could occur, along with their explanatio
 This action will create a sandboxed team and channel for app development and testing.
 
 ## Overview
-The `devChannel/create` action is used to create a sandboxed team and channel for app development and testing. The app will be installed in this channel, and it's limited by Sensitivity Label configured in Teams Admin Center. When sideload app uploading is disabled, you can leverage this feature to test your app.
+The `devChannel/create` action is used to create a Developer Sandbox for app development and testing. The app will be installed in this channel, and it's limited by Sensitivity Label configured in Teams Admin Center. When sideload app uploading is disabled, you can leverage this feature to test your app.
 
 ## Syntax:
 ```
@@ -2931,10 +2931,10 @@ The outputs of the `devChannel/create` action are defined in the `writeToEnviron
 ```
 
 # devChannel/installApp
-This action will sideload your app package into sandbox channel, then you can interact with your app.
+This action will sideload your app package into Developer Sandbox channel, then you can interact with your app.
 
 ## Overview
-The `devChannel/installApp` action is used to sideload your app package into sandbox channel, then you can interact with your app. Usually the channel was created by `devChannel/create` action.
+The `devChannel/installApp` action is used to sideload your app package into Developer Sandbox channel, then you can interact with your app. Usually the channel was created by `devChannel/create` action.
 
 ## Syntax:
 ```
