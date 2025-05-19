@@ -1,17 +1,20 @@
-# Enable Single Sign-on in Teams Toolkit for Visual Studio
+# Enable Single Sign-on in Microsoft 365 Agents Toolkit for Visual Studio
 
-You can add Single Sign-on to your Teams Project using the Teams Toolkit for Visual Studio. Click Visual Studio menu Project -> Teams Toolkit -> Add Authentication Code.
-![image](https://user-images.githubusercontent.com/113089977/203260466-cc6ab581-c391-425d-8503-53a8f4044c66.png)
+You can add Single Sign-on to your Teams Project using the Microsoft 365 Agents Toolkit for Visual Studio. Click Visual Studio menu Project -> Microsoft 365 Agents Toolkit -> Add Authentication Code.
+![add-sso](https://github.com/user-attachments/assets/b4e6e3c2-f30a-4f53-b689-51c814182613)
 
-Teams Toolkit helps you generate the authentication files in "TeamsFx-Auth" folder, including a manifest template file for Microsoft Entra application and authentication redirect pages. Then you will need to link the files to your Teams application by updating authentication configurations to make sure the Single Sign-on works for your application. Please be noted that for different Teams application type like Tab or Bot, the detailed steps are slightly different.
+Microsoft 365 Agents Toolkit helps you generate the authentication files in "TeamsFx-Auth" folder, including a manifest template file for Microsoft Entra application and authentication redirect pages. Then you will need to link the files to your Teams application by updating authentication configurations to make sure the Single Sign-on works for your application. Please be noted that for different Teams application type like Tab or Bot, the detailed steps are slightly different.
 
 Basically you will need take care these configurations: 
 
 * In the Microsoft Entra manifest file, you need to specify URIs such as the URI to identify the Microsoft Entra authentication app and the redirect URI for returning token. 
 * In the Teams manifest file, add the SSO application to link it with Teams application. 
-* Add SSO application information in Teams Toolkit configuration files in order to make sure the authentication app can be registered on backend service and started by Teams Toolkit when you debugging or previewing Teams application.
+* Add SSO application information in Microsoft 365 Agents Toolkit configuration files in order to make sure the authentication app can be registered on backend service and started by Microsoft 365 Agents Toolkit when you debugging or previewing Teams application.
 
 **Note that now we have two kinds of folder structure. Please kindly choose the placeholders according to your VS version.**
+- For VS 17.14 or later:
+  * PROJECT_FOLDER: ./{YOUR-APP-NAME}
+  * TEAMSAPP_FOLDER: ./M365Agent
 - For VS 17.10 Preview 3 or later:
   * PROJECT_FOLDER: ./{YOUR-APP-NAME}
   * TEAMSAPP_FOLDER: ./TeamsApp
@@ -341,7 +344,7 @@ For Teams Tab Application
 
    5. Download `auth-start.html` and `auth-end.html` from [GitHub Repo](https://github.com/OfficeDev/teams-toolkit/tree/dev/templates/csharp/sso-tab-ssr/wwwroot) to `{{PROJECT_FOLDER}}/wwwroot`.
 
-7. To check the SSO app works as expected, run `Prepare Teams App Dependencies` and then `Local Debug` in Visual Studio. Or run the app in cloud by clicking `Provision in the cloud` and then `Deploy to the cloud` to make the updates taking effects.
+7. To check the SSO app works as expected, run `Prepare Teams App Dependencies` and then `Local Debug` in Visual Studio (only `Local Debug` is needed for VS 17.14 or higer). Or run the app in cloud by clicking `Provision in the cloud` and then `Deploy to the cloud` to make the updates taking effects.
 
 For Teams Bot Applications
 -------------------------
