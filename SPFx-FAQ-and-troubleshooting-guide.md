@@ -20,6 +20,7 @@ The following table lists SharePoint Framework and compatible versions of common
 | 1.18 | LTS v16, LTS v18 | v7, v8, v9 | v4.5, v4.7 | v17.0.1 |
 | 1.19 | LTS v18 | v9 | v4.5, v4.7 | v17.0.1 |
 | 1.20 | LTS v18 | v9 | v4.5, v4.7 | v17.0.1 |
+| 1.21.1 | LTS v22 | v10 | v5.3 | v17.0.1 |
 
 ### Error message
 
