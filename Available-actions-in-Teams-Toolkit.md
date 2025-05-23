@@ -2135,6 +2135,12 @@ You can run `teamsapptester --version` to verify the installation.
 
 > Note: Please restart all your Visual Studio Code instances after the installation is finished.
 
+#### How to install Teams App Test Tool for Visual Studio
+If Teams Toolkit for Visual Studio failed to download and install Teams App Test Tool automatically, you can install it by yourself:
+1. Download the latest binary version of Teams App Test Tool from [here](https://github.com/OfficeDev/TeamsFx/releases?q=teams-app-test-tool&expanded=true).
+1. Unzip the downloaded package and you can see an exe binary file named `teamsapptester.exe`.
+1. Run project, suppose the bot/agent is running on port 5130. Then, use command `./teamsapptester.exe -e "http://localhost:5130/api/messages"` to start Teams App Test Tool and it will connect to your bot/agent.
+
 # arm/deploy
 This action will deploy given ARM templates parallelly
 
