@@ -343,7 +343,7 @@ For Teams Tab Application
    </ItemGroup>
    ```
 
-   5. Download `auth-start.html` and `auth-end.html` from [GitHub Repo](https://github.com/OfficeDev/teams-toolkit/tree/dev/templates/csharp/sso-tab-ssr/wwwroot) to `{{PROJECT_FOLDER}}/wwwroot`.
+   5. Download `auth-start.html` and `auth-end.html` from [GitHub Repo](https://github.com/OfficeDev/microsoft-365-agents-toolkit/tree/release/VS1714P7/templates/csharp/sso-tab-ssr/wwwroot) to `{{PROJECT_FOLDER}}/wwwroot`.
 
 7. To check the SSO app works as expected, run `Prepare Teams App Dependencies` and then `Local Debug` in Visual Studio (only `Local Debug` is needed for VS 17.14 or higer). Or run the app in cloud by clicking `Provision in the cloud` and then `Deploy to the cloud` to make the updates taking effects.
 
