@@ -331,6 +331,7 @@ For Teams Tab Application
     ```
     var config = builder.Configuration.Get<ConfigOptions>();
     builder.Services.AddTeamsFx(config.TeamsFx.Authentication);
+    builder.Services.AddSingleton<LibraryConfiguration>();
     ```
 
     > [Optional] Note: You may need to exclude the sample code under `{{TEAMSAPP_FOLDER}}/TeamsFx-Auth` to avoid build failure by adding following lines into your `.csproj` file:
