@@ -1,4 +1,4 @@
-### The page describes the available actions that can be used in `teamsapp.yml` and `teamsapp.local.yml` in Microsoft 365 Agents Toolkit.
+### The page describes the available actions that can be used in `m365agents.yml` and `m365agents.local.yml` in Microsoft 365 Agents Toolkit.
 
 ### Links to more information
 
@@ -1210,7 +1210,7 @@ This error can be ignored if the deployment is already successful. You can check
 This error may have two possible causes:
 
 1. Your Azure login information is incorrect, and you are attempting to deploy to an App Service that you do not have permission for. Please double-check that you have enough permissions for this resource.
-2. You are using an old version of the Agent Toolkit while your Web App has Basic Auth turned off. Log into the Azure Portal, find your Web App, then go to Settings - Configuration - General Settings - Basic Authentication and set it to ON before trying to redeploy again.
+2. You are using an old version of the Agents Toolkit while your Web App has Basic Auth turned off. Log into the Azure Portal, find your Web App, then go to Settings - Configuration - General Settings - Basic Authentication and set it to ON before trying to redeploy again.
 
 # azureFunctions/zipDeploy
 
@@ -1453,7 +1453,7 @@ During the execution of the `spfx/deploy` action, there are several potential er
 
 
 # teamsApp/copyAppPackageToSPFx
-This action will copy the Teams App zipped package to `teams` folder in SPFx directory to keep it updated. This is to ensure user will have aligned experience whether to publish Teams App from the Agent Toolkit or manually sync to Teams in SharePoint app catalog.
+This action will copy the Teams App zipped package to `teams` folder in SPFx directory to keep it updated. This is to ensure user will have aligned experience whether to publish Teams App from the Agents Toolkit or manually sync to Teams in SharePoint app catalog.
 
 ## Functionality
 - **Copy Teams App Package**: This action will copy the zipped Teams app package from the specified path to the `teams` directory within the specified SPFx project folder.
@@ -1773,7 +1773,7 @@ The `botFramework/create` action is designed to seamlessly create or update bot 
 > There's a known issue for error "*'MsaAppTenantId' property cannot be changed*" when using an existing single-tenant bot. Currently `botFramework/create` only supports multi-tenant bot.
 >
 > To use single-tenant bot for local development, please:
-> - Remove or comment out `botFramework/create` action from *teamsapp.local.yml* file
+> - Remove or comment out `botFramework/create` action from *m365agents.local.yml* file
 > - Start debug / F5
 > - Get `BOT_ENDPOINT` from *env/.env.local* and manually update the bot's message endpoint to "*{{**BOT_ENDPOINT**}}/api/messages*"
 
@@ -1871,7 +1871,7 @@ The output of the action execution is defined in the `writeToEnvironmentFile` ob
 
 # file/updateEnv
 
-> This action is deprecated. To generate to the Agent Toolkit env file, please use [script](#script) to output. To generate to your own file, please use [file/createOrUpdateEnvironmentFile](#filecreateorupdateenvironmentfile) instead.
+> This action is deprecated. To generate to the Agents Toolkit env file, please use [script](#script) to output. To generate to your own file, please use [file/createOrUpdateEnvironmentFile](#filecreateorupdateenvironmentfile) instead.
 
 This action will generate environment variables to `.env` file.
 
@@ -2103,7 +2103,7 @@ The `resolveTestTool` function manages the installation and required configurati
 ## Other Troubleshooting guides
 
 ### Manually install development tools
-In case the Agent Toolkit fails to install prerequisites for you, you can manually install them by following the guidelines below.
+In case the Agents Toolkit fails to install prerequisites for you, you can manually install them by following the guidelines below.
 #### How to install .NET SDK
 
 Go to [the official website](https://dotnet.microsoft.com/download) to download and install the supported version:
@@ -2136,17 +2136,17 @@ You can run `teamsapptester --version` to verify the installation.
 > Note: Please restart all your Visual Studio Code instances after the installation is finished.
 
 #### How to install Teams App Test Tool for Visual Studio
-If Agent Toolkit for Visual Studio failed to download and install Teams App Test Tool automatically, you can install it by yourself:
+If Agents Toolkit for Visual Studio failed to download and install Teams App Test Tool automatically, you can install it by yourself:
 1. Download the latest binary version of Teams App Test Tool from [here](https://github.com/OfficeDev/TeamsFx/releases?q=teams-app-test-tool&expanded=true).
 1. Unzip the downloaded package and you can see an exe binary file named `teamsapptester.exe`.
 1. Copy the binary file to default path `C:\Users\<username>\.fx\bin\testToolBinary\{version}`. You can get version from release name `teams-app-test-tool@{version}` or run `teamsapptester.exe --version`.
 
 # arm/deploy
-This action will deploy given ARM templates parallelly
+This action will deploy given ARM templates parallel
 
 ## Overview
 
-The `arm/deploy` action is responsible for creating Azure resources using referenced Bicep/JSON files. The outputs from these templates are stored in the current Agent Toolkit environment. This action helps automate Azure Resource Manager (ARM) template deployment, making it simpler to manage and scale Azure resources.
+The `arm/deploy` action is responsible for creating Azure resources using referenced Bicep/JSON files. The outputs from these templates are stored in the current Agents Toolkit environment. This action helps automate Azure Resource Manager (ARM) template deployment, making it simpler to manage and scale Azure resources.
 
 ## Syntax
 ``` yaml
@@ -2158,7 +2158,7 @@ The `arm/deploy` action is responsible for creating Azure resources using refere
       - path: ./infra/azure.bicep # Required. Relative path to teamsfx folder.
         parameters: ./infra/azure.parameters.json # Required. Relative path to teamsfx folder. TeamsFx will replace the environment variable reference with real value before deploy ARM template.
         deploymentName: your-deployment-name # Required. Name of the ARM template deployment.
-      bicepCliVersion: v0.9.1 # Optional. Agent Toolkit will download this bicep CLI version from github for you, will use bicep CLI in PATH if you remove this config.
+      bicepCliVersion: v0.9.1 # Optional. Agents Toolkit will download this bicep CLI version from github for you, will use bicep CLI in PATH if you remove this config.
 ```
 
 ## Input Validation Rules
@@ -2170,7 +2170,7 @@ The input arguments for this action are defined in the `with` object. The input 
 - `templates`: An array of templates to deploy. Each template should have:
   - `deploymentName`: The name of the ARM deployment. It must be a non-empty string.
   - `path`: The relative path to the ARM template. Both Bicep and JSON formats are supported.
-  - `parameters` (optional): The relative path to the ARM parameters file. Agent Toolkit will expand environment variables in the parameters file.
+  - `parameters` (optional): The relative path to the ARM parameters file. Agents Toolkit will expand environment variables in the parameters file.
 
 ### Example Input
 
@@ -2216,11 +2216,11 @@ ALL_RESOURCE_IDS__AZURESTORAGEID=storage id
 ## Troubleshooting
 
 If you see errors from this action. You can follow below steps to find detailed error message:
-1. Select the `Agent toolkit` channel of the output .
+1. Select the `Agents Toolkit` channel of the output .
 1. Find the execution summary at the bottom of the output channel.
 1. Get the error code and error message from ARM.
 
-Here're some common errors from ARM you might meet with Agent Toolkit's project templates.
+Here're some common errors from ARM you might meet with Agents Toolkit's project templates.
 
 ### Website with given name xxx already exists.
 ### The storage account named xxx already exists under the subscription.
@@ -2977,7 +2977,7 @@ provision:
 ```
 In this case, the value of lifecycle 'provision' will be interpreted as an empty string, which is invalid. If you want to remove all actions in provision, please remove it entirely, including the 'provision:' line.
 
-Another possibile reason for this error is that the version of teamsapp.yml/teamspp.local.yml is not supported by your current Agent Toolkit. Please upgrade Agent Toolkit to latest version and try again.
+Another possible reason for this error is that the version of m365agents.yml/m365agents.local.yml is not supported by your current Agents Toolkit. Please upgrade Agents Toolkit to latest version and try again.
 
 ## InvalidEnvFolderPath
 This error means the 'environmentFolderPath' field is invalid. Please make sure it's a valid path.
