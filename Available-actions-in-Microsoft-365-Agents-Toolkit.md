@@ -1,8 +1,8 @@
-### The page describes the available actions that can be used in `teamsapp.yml` and `teamsapp.local.yml` in Teams Toolkit.
+### The page describes the available actions that can be used in `teamsapp.yml` and `teamsapp.local.yml` in Microsoft 365 Agents Toolkit.
 
 ### Links to more information
 
-For information on Teams Toolkit v5, visit [Teams Toolkit v5 guide](https://aka.ms/teamsfx-v5.0-guide).
+For information on Microsoft 365 Agents Toolkit v5, visit [Microsoft 365 Agents Toolkit v5 guide](https://aka.ms/teamsfx-v5.0-guide).
 
 For information on lifecycles, visit [Lifecycles](https://aka.ms/teamsfx-v5.0-guide#lifecycles).
 
@@ -1210,7 +1210,7 @@ This error can be ignored if the deployment is already successful. You can check
 This error may have two possible causes:
 
 1. Your Azure login information is incorrect, and you are attempting to deploy to an App Service that you do not have permission for. Please double-check that you have enough permissions for this resource.
-2. You are using an old version of the Teams Toolkit while your Web App has Basic Auth turned off. Log into the Azure Portal, find your Web App, then go to Settings - Configuration - General Settings - Basic Authentication and set it to ON before trying to redeploy again.
+2. You are using an old version of the Agent Toolkit while your Web App has Basic Auth turned off. Log into the Azure Portal, find your Web App, then go to Settings - Configuration - General Settings - Basic Authentication and set it to ON before trying to redeploy again.
 
 # azureFunctions/zipDeploy
 
@@ -1453,7 +1453,7 @@ During the execution of the `spfx/deploy` action, there are several potential er
 
 
 # teamsApp/copyAppPackageToSPFx
-This action will copy the Teams App zipped package to `teams` folder in SPFx directory to keep it updated. This is to ensure user will have aligned experience whether to publish Teams App from Teams Toolkit or manually sync to Teams in SharePoint app catalog.
+This action will copy the Teams App zipped package to `teams` folder in SPFx directory to keep it updated. This is to ensure user will have aligned experience whether to publish Teams App from the Agent Toolkit or manually sync to Teams in SharePoint app catalog.
 
 ## Functionality
 - **Copy Teams App Package**: This action will copy the zipped Teams app package from the specified path to the `teams` directory within the specified SPFx project folder.
@@ -1871,7 +1871,7 @@ The output of the action execution is defined in the `writeToEnvironmentFile` ob
 
 # file/updateEnv
 
-> This action is deprecated. To generate to Teams Toolkit env file, please use [script](#script) to output. To generate to your own file, please use [file/createOrUpdateEnvironmentFile](#filecreateorupdateenvironmentfile) instead.
+> This action is deprecated. To generate to the Agent Toolkit env file, please use [script](#script) to output. To generate to your own file, please use [file/createOrUpdateEnvironmentFile](#filecreateorupdateenvironmentfile) instead.
 
 This action will generate environment variables to `.env` file.
 
@@ -2103,7 +2103,7 @@ The `resolveTestTool` function manages the installation and required configurati
 ## Other Troubleshooting guides
 
 ### Manually install development tools
-In case the Teams Toolkit fails to install prerequisites for you, you can manually install them by following the guidelines below.
+In case the Agent Toolkit fails to install prerequisites for you, you can manually install them by following the guidelines below.
 #### How to install .NET SDK
 
 Go to [the official website](https://dotnet.microsoft.com/download) to download and install the supported version:
@@ -2136,7 +2136,7 @@ You can run `teamsapptester --version` to verify the installation.
 > Note: Please restart all your Visual Studio Code instances after the installation is finished.
 
 #### How to install Teams App Test Tool for Visual Studio
-If Teams Toolkit for Visual Studio failed to download and install Teams App Test Tool automatically, you can install it by yourself:
+If Agent Toolkit for Visual Studio failed to download and install Teams App Test Tool automatically, you can install it by yourself:
 1. Download the latest binary version of Teams App Test Tool from [here](https://github.com/OfficeDev/TeamsFx/releases?q=teams-app-test-tool&expanded=true).
 1. Unzip the downloaded package and you can see an exe binary file named `teamsapptester.exe`.
 1. Copy the binary file to default path `C:\Users\<username>\.fx\bin\testToolBinary\{version}`. You can get version from release name `teams-app-test-tool@{version}` or run `teamsapptester.exe --version`.
@@ -2146,7 +2146,7 @@ This action will deploy given ARM templates parallelly
 
 ## Overview
 
-The `arm/deploy` action is responsible for creating Azure resources using referenced Bicep/JSON files. The outputs from these templates are stored in the current Teams Toolkit environment. This action helps automate Azure Resource Manager (ARM) template deployment, making it simpler to manage and scale Azure resources.
+The `arm/deploy` action is responsible for creating Azure resources using referenced Bicep/JSON files. The outputs from these templates are stored in the current Agent Toolkit environment. This action helps automate Azure Resource Manager (ARM) template deployment, making it simpler to manage and scale Azure resources.
 
 ## Syntax
 ``` yaml
@@ -2158,7 +2158,7 @@ The `arm/deploy` action is responsible for creating Azure resources using refere
       - path: ./infra/azure.bicep # Required. Relative path to teamsfx folder.
         parameters: ./infra/azure.parameters.json # Required. Relative path to teamsfx folder. TeamsFx will replace the environment variable reference with real value before deploy ARM template.
         deploymentName: your-deployment-name # Required. Name of the ARM template deployment.
-      bicepCliVersion: v0.9.1 # Optional. Teams Toolkit will download this bicep CLI version from github for you, will use bicep CLI in PATH if you remove this config.
+      bicepCliVersion: v0.9.1 # Optional. Agent Toolkit will download this bicep CLI version from github for you, will use bicep CLI in PATH if you remove this config.
 ```
 
 ## Input Validation Rules
@@ -2170,7 +2170,7 @@ The input arguments for this action are defined in the `with` object. The input 
 - `templates`: An array of templates to deploy. Each template should have:
   - `deploymentName`: The name of the ARM deployment. It must be a non-empty string.
   - `path`: The relative path to the ARM template. Both Bicep and JSON formats are supported.
-  - `parameters` (optional): The relative path to the ARM parameters file. Teams Toolkit will expand environment variables in the parameters file.
+  - `parameters` (optional): The relative path to the ARM parameters file. Agent Toolkit will expand environment variables in the parameters file.
 
 ### Example Input
 
@@ -2216,11 +2216,11 @@ ALL_RESOURCE_IDS__AZURESTORAGEID=storage id
 ## Troubleshooting
 
 If you see errors from this action. You can follow below steps to find detailed error message:
-1. Select the `Teams toolkit` channel of the output .
+1. Select the `Agent toolkit` channel of the output .
 1. Find the execution summary at the bottom of the output channel.
 1. Get the error code and error message from ARM.
 
-Here're some common errors from ARM you might meet with Teams Toolkit's project templates.
+Here're some common errors from ARM you might meet with Agent Toolkit's project templates.
 
 ### Website with given name xxx already exists.
 ### The storage account named xxx already exists under the subscription.
@@ -2977,7 +2977,7 @@ provision:
 ```
 In this case, the value of lifecycle 'provision' will be interpreted as an empty string, which is invalid. If you want to remove all actions in provision, please remove it entirely, including the 'provision:' line.
 
-Another possibile reason for this error is that the version of teamsapp.yml/teamspp.local.yml is not supported by your current Teams Toolkit. Please upgrade Teams Toolkit to latest version and try again.
+Another possibile reason for this error is that the version of teamsapp.yml/teamspp.local.yml is not supported by your current Agent Toolkit. Please upgrade Agent Toolkit to latest version and try again.
 
 ## InvalidEnvFolderPath
 This error means the 'environmentFolderPath' field is invalid. Please make sure it's a valid path.
