@@ -2139,7 +2139,7 @@ You can run `teamsapptester --version` to verify the installation.
 If Agents Toolkit for Visual Studio failed to download and install Microsoft 365 Agents Playground automatically, you can install it by yourself:
 1. Download the latest binary version of Microsoft 365 Agents Playground (previously known as Teams App Test Tool) from [here](https://github.com/OfficeDev/TeamsFx/releases?q=teams-app-test-tool&expanded=true).
 1. Unzip the downloaded package and you can see an exe binary file named `teamsapptester.exe`.
-1. Copy the binary file to default path `C:\Users\<username>\.fx\bin\testToolBinary\{version}`. You can get version from release name `teams-app-test-tool@{version}` or run `teamsapptester.exe --version`.
+1. Copy the binary file to default path `C:\Users\<username>\.fx\bin\testToolBinary\{version}`. Create the `{version}` folder if it does not exist. You can get version from release name `teams-app-test-tool@{version}` or run `teamsapptester.exe --version`.
 
 # arm/deploy
 This action will deploy given ARM templates parallel
