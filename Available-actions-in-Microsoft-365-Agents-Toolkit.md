@@ -2125,7 +2125,7 @@ Go to [the official website](https://github.com/Azure/azure-functions-core-tools
 
 If `testTool/install` action fails to automatically install [Microsoft 365 Agents Playground](https://www.npmjs.com/package/@microsoft/teams-app-test-tool) (previously known as Teams App Test Tool), you can disable the action and install it manually.
 
-Please run the following command to install the Test Tool globally.
+Please run the following command to install the Agents Playground globally.
 
 ```
 npm install -g @microsoft/teams-app-test-tool
