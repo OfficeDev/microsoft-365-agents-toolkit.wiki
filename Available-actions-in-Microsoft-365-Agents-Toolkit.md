@@ -2121,9 +2121,9 @@ Go to [the official website](https://github.com/Azure/azure-functions-core-tools
 
 > Note: Please restart all your Visual Studio Code instances after the installation is finished.
 
-#### How to install Teams App Test Tool
+#### How to install Microsoft 365 Agents Playground
 
-If `testTool/install` action fails to automatically install [Teams App Test Tool](https://www.npmjs.com/package/@microsoft/teams-app-test-tool), you can disable the action and install it manually.
+If `testTool/install` action fails to automatically install [Microsoft 365 Agents Playground](https://www.npmjs.com/package/@microsoft/teams-app-test-tool) (previously known as Teams App Test Tool), you can disable the action and install it manually.
 
 Please run the following command to install the Test Tool globally.
 
