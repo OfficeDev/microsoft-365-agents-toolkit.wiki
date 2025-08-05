@@ -590,7 +590,31 @@ For Teams Bot Applications
    }
    ```
 
-6. Update source code. With all changes above, your environment is ready and can update your code to add SSO to your Teams app.
+6. Install necessary dependencies for {{PROJECT_FOLDER}}:
+    1. Install `Microsoft.Agents.Builder.Dialogs` NuGet package.
+    2. Install `Microsoft.Agents.Extensions.Teams` NuGet package.
+    3. Install `Microsoft.Graph` NuGet package.
+    4. Install `Microsoft.Kiota.Abstractions` NuGet package.
+  
+    Example for TeamsFx Bot template
+  
+    Open `{{PROJECT_FOLDER}}/{{YOUR_PROJECT_NAME}}.csproj`, and add following lines:
+    ```xml
+    <ItemGroup>
+      <PackageReference Include="AdaptiveCards.Templating" Version="2.0.5" />
+      <PackageReference Include="Microsoft.Agents.Authentication.Msal" Version="1.0.1" />
+      <PackageReference Include="Microsoft.Agents.Builder.Dialogs" Version="1.0.1" />
+      <PackageReference Include="Microsoft.Agents.Extensions.Teams" Version="1.0.1" />
+      <PackageReference Include="Microsoft.Agents.Hosting.AspNetCore" Version="1.0.1" />
+      <PackageReference Include="Microsoft.AspNetCore.Components" Version="8.0.18" />
+      <PackageReference Include="Microsoft.Graph" Version="5.88.0" />
+      <PackageReference Include="Microsoft.Kiota.Abstractions" Version="1.19.0" />
+    </ItemGroup>
+    ```
+    
+    Note that there is known issue for version 1.5.1 of `Microsoft.Agents.Authentication.Msal` and `Microsoft.Agents.Hosting.AspNetCore`.
+
+7. Update source code. With all changes above, your environment is ready and can update your code to add SSO to your Teams app.
   
    You can find samples in following pages:
     - TeamsFx SDK: https://www.nuget.org/packages/Microsoft.TeamsFx/
@@ -611,11 +635,7 @@ For Teams Bot Applications
 
         public class ConfigOptions
         {
-            public string BOT_ID { get; set; }
-            public string BOT_PASSWORD { get; set; }
-            public string BOT_TYPE { get; set; }
-            public string BOT_TENANT_ID { get; set; }
-            public TeamsFxOptions TeamsFx { get; set; }
+          public TeamsFxOptions TeamsFx { get; set; }
         }
     }
     ```
@@ -627,92 +647,49 @@ For Teams Bot Applications
 
    3. Open `{{PROJECT_FOLDER}}/Program.cs`, find following line:
     ```
-    builder.Services.AddSingleton<BotFrameworkAuthentication, ConfigurationBotFrameworkAuthentication>();
+    builder.Services.AddBotAspNetAuthentication(builder.Configuration);
     ```
     and add the following code below:
     ```
     builder.Services.AddRazorPages();
-
-    // Create the Bot Framework Adapter with error handling enabled.                                        
-    builder.Services.AddSingleton<IBotFrameworkHttpAdapter, AdapterWithErrorHandler>();
-
-    builder.Services.AddSingleton<IStorage, MemoryStorage>();
-    // Create the Conversation state. (Used by the Dialog system itself.)
+    builder.Services.AddSingleton<UserState>();
     builder.Services.AddSingleton<ConversationState>();
-
-    // The Dialog that will be run by the bot.
     builder.Services.AddSingleton<SsoDialog>();
-
-    // Create the bot as a transient. In this case the ASP Controller is expecting an IBot.
-    builder.Services.AddTransient<IBot, TeamsSsoBot<SsoDialog>>();
-
     builder.Services.AddOptions<BotAuthenticationOptions>().Configure(options =>
     {
-      options.ClientId = config.TeamsFx.Authentication.ClientId;
-      options.ClientSecret = config.TeamsFx.Authentication.ClientSecret;
-      options.OAuthAuthority = config.TeamsFx.Authentication.OAuthAuthority;
-      options.ApplicationIdUri = config.TeamsFx.Authentication.ApplicationIdUri;
-      options.InitiateLoginEndpoint = config.TeamsFx.Authentication.Bot.InitiateLoginEndpoint;
-    });
-    ```
-    Find the following lines:
-    ```
-    builder.Services.AddSingleton<HelloWorldCommandHandler>();
-    builder.Services.AddSingleton<GenericCommandHandler>();
-    builder.Services.AddSingleton(sp =>
-    {
-        var options = new ConversationOptions()
-        {
-            Adapter = sp.GetService<CloudAdapter>(),
-            Command = new CommandOptions()
-            {
-                Commands = new List<ITeamsCommandHandler> { 
-                    sp.GetService<HelloWorldCommandHandler>(), 
-                    sp.GetService<GenericCommandHandler>() 
-                }
-            }
-        };
-
-        return new ConversationBot(options);
-    });
-    ```
-    and replace with:
-    ```
-    builder.Services.AddSingleton(sp =>
-    {
-      var options = new ConversationOptions()
-      {
-        Adapter = sp.GetService<CloudAdapter>(),
-        Command = new CommandOptions()
-        {
-          Commands = new List<ITeamsCommandHandler> { }
-        }
-      };
-
-      return new ConversationBot(options);
+      options.ClientId = builder.Configuration.GetSection("TeamsFx").GetSection("Authentication").GetSection("ClientId").Value;
+      options.ClientSecret = builder.Configuration.GetSection("TeamsFx").GetSection("Authentication").GetSection("ClientSecret").Value;
+      options.OAuthAuthority = builder.Configuration.GetSection("TeamsFx").GetSection("Authentication").GetSection("OAuthAuthority").Value;
+      options.ApplicationIdUri = builder.Configuration.GetSection("TeamsFx").GetSection("Authentication").GetSection("ApplicationIdUri").Value;
+      options.InitiateLoginEndpoint = builder.Configuration.GetSection("TeamsFx").GetSection("Authentication").GetSection("Bot").GetSection("InitiateLoginEndpoint").Value;
     });
     ```
 
     Find and delete the following code:
       ```
-      // Create the bot as a transient. In this case the ASP Controller is expecting an IBot.
-      builder.Services.AddTransient<IBot, TeamsBot>();
+      builder.AddAgent<TeamsBot>();
       ```
+    and replace with:
+    ```
+    builder.AddAgent<TeamsSsoBot<SsoDialog>>();
+    ```
     
     Find the following code:
       ```
-      app.UseEndpoints(endpoints =>
-      {
-        endpoints.MapControllers();
-      });
+      app.MapControllers();
       ```
-      and replace with:
+      and add following line:
       ```
-      app.UseEndpoints(endpoints =>
-      {
-          endpoints.MapControllers();
-        endpoints.MapRazorPages();
-      });
+      app.MapRazorPages();
+      ```
+
+    Find the following code:
+      ```
+      app.MapControllers().AllowAnonymous();
+      ```
+      and add following line:
+      ```
+      app.MapRazorPages().AllowAnonymous();
       ```
   
     > [Optional] Note: You may need to exclude the sample code under `{{TEAMSAPP_FOLDER}}/TeamsFx-Auth` to avoid build failure by adding following lines into your `.csproj` file:
