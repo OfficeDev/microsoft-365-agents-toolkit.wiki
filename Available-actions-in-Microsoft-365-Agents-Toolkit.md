@@ -1117,7 +1117,7 @@ When executing the `cli/runDotnetCommand` action, several potential errors may o
 
 ## Overview
 
-The `azureFunctions/zipDeploy` action is designed to automate the process of uploading and deploying a project to Azure Functions using [the zip deploy feature](https://aka.ms/zip-deploy-to-app-services). It packages the specified distribution folder into a zip file and deploys it to the designated Azure Functions resource.
+The `azureAppService/zipDeploy` action is designed to automate the process of uploading and deploying a project to Azure Functions using [the zip deploy feature](https://aka.ms/zip-deploy-to-app-services). It packages the specified distribution folder into a zip file and deploys it to the designated Azure Functions resource.
 
 ## What the Action Does
 
