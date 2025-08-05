@@ -830,7 +830,7 @@ Error: Invalid storageResourceId parameter. Please provide a valid Azure Storage
 
 ## Overview
 
-The `azureStaticWebApps/getDeploymentToken` action is designed to retrieve the deployment token for an Azure Static Web App. This token is critical for deploying code to the Static Web App from a CI/CD pipeline. The action fetches the deployment token using the provided resource ID of the Azure Static Web App and writes it to an environment file for further usage.
+The `azureStaticWebApps/getDeploymentToken` action is designed to retrieve the deployment token for an Azure Static Web App. This token is critical for deploying code to the Static Web App from a CI/CD pipeline. The action fetches the deployment token using the provided resource ID of the Azure Static Web App and writes it to process environment for further usage.
 
 ## Version Info
 Since the Yaml schema v1.4
@@ -840,8 +840,6 @@ Since the Yaml schema v1.4
   - uses: azureStaticWebApps/getDeploymentToken
     with:
       resourceId: ${{AZURE_STATIC_WEB_APPS_RESOURCE_ID}}
-    writeToEnvironmentFile:
-      deploymentToken: SECRET_TAB_SWA_DEPLOYMENT_TOKEN
 ```
 
 ## Input Specification
@@ -860,8 +858,6 @@ The input arguments for this action are encapsulated within the `with` object. B
 uses: azureStaticWebApps/getDeploymentToken
 with:
   resourceId: "/subscriptions/{subscription-id}/resourceGroups/{resource-group}/providers/Microsoft.Web/staticSites/{site-name}"
-writeToEnvironmentFile:
-  deploymentToken: SWA_DEPLOYMENT_TOKEN
 ```
 
 
