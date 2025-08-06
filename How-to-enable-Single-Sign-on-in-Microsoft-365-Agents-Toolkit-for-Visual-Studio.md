@@ -667,6 +667,12 @@ For Teams Bot Applications
 
     Find and delete the following code:
       ```
+      builder.Services.AddSingleton<HelloWorldCommandHandler>();
+      builder.Services.AddSingleton<GenericCommandHandler>();
+      ```
+
+    Find the following code:
+      ```
       builder.AddAgent<TeamsBot>();
       ```
     and replace with:
