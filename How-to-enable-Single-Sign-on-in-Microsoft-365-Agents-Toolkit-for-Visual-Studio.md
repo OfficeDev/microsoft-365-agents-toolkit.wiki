@@ -270,7 +270,7 @@ For Teams Tab Application
       }
     }
     ```
-   > Note: You can use use `$ENV_NAME$` to reference envs in local/remote service.
+   > Note: You can use `$ENV_NAME$` to reference envs in local/remote service.
 
    Example for TeamsFx Tab template
   
@@ -359,7 +359,7 @@ For Teams Bot Applications
       "api://botid-${{BOT_ID}}"
     ]
     ```
-    > Note: You can use use `${{ENV_NAME}}` to reference variables in `{{TEAMSAPP_FOLDER}}/env/.env.{TEAMSFX_ENV}`.
+    > Note: You can use `${{ENV_NAME}}` to reference variables in `{{TEAMSAPP_FOLDER}}/env/.env.{TEAMSFX_ENV}`.
 
    2. "web"/"spa": List of registered redirect_uri values that Microsoft Entra will accept as destinations when returning tokens.[HelpLink.](https://learn.microsoft.com/en-us/entra/identity-platform/reference-microsoft-graph-app-manifest#web-attribute) You need to set necessary Redirect Uris into "web"/"spa" for successfully returning token.
     
@@ -372,7 +372,7 @@ For Teams Bot Applications
       "implicitGrantSettings": {}
     }
     ```
-    > Note: You can use use `${{ENV_NAME}}` to reference envs in `{{TEAMSAPP_FOLDER}}/env/.env.{TEAMSFX_ENV}`.
+    > Note: You can use `${{ENV_NAME}}` to reference envs in `{{TEAMSAPP_FOLDER}}/env/.env.{TEAMSFX_ENV}`.
 
     Example for TeamsFx Bot template
     ```json
@@ -485,7 +485,7 @@ For Teams Bot Applications
       # Generate runtime appsettings to JSON file
       - uses: file/createOrUpdateJsonFile
         with:
-          target: ../{{PROJECT_FOLDER}}//appsettings.Development.json
+          target: ../{{PROJECT_FOLDER}}//appsettings.json
           content:
             BOT_TYPE: 'MultiTenant'
             BOT_ID: ${{BOT_ID}}
@@ -557,7 +557,7 @@ For Teams Bot Applications
    ```
    > Note: If you want add additional configs to your Azure Webapp, please add the configs in the webAppSettings.
 
-5. Update `{{PROJECT_FOLDER}}/appsettings.json` and `{{PROJECT_FOLDER}}/appsettings.Development.json`. Microsoft Entra related configs needs to be configure to your .Net project settings:
+5. Update `{{PROJECT_FOLDER}}/appsettings.json`. Microsoft Entra related configs needs to be configure to your .Net project settings:
     ```
     TeamsFx: {
       Authentication: {
@@ -575,7 +575,7 @@ For Teams Bot Applications
 
    Example for TeamsFx Bot template
 
-   Open `{{PROJECT_FOLDER}}/appsettings.json` and `{{PROJECT_FOLDER}}/appsettings.Development.json`, and append the following lines:
+   Open `{{PROJECT_FOLDER}}/appsettings.json`, and append the following lines:
    ```
    "TeamsFx": {
      "Authentication": {
@@ -622,7 +622,7 @@ For Teams Bot Applications
 
    Example for TeamsFx Bot template
    
-   1. Open `{{PROJECT_FOLDER}}/Config.cs` and replace all with following lines:
+   1. Create `{{PROJECT_FOLDER}}/Config.cs` and replace all with following lines:
     ```
     using Microsoft.TeamsFx.Configuration;
 
