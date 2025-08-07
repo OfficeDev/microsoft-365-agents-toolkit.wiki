@@ -595,6 +595,7 @@ For Teams Bot Applications
     2. Install `Microsoft.Agents.Extensions.Teams` NuGet package.
     3. Install `Microsoft.Graph` NuGet package.
     4. Install `Microsoft.Kiota.Abstractions` NuGet package.
+    5. Rmove `Microsoft.TeamsFx` NuGet package if exists.
   
     Example for TeamsFx Bot template
   
@@ -617,14 +618,13 @@ For Teams Bot Applications
 7. Update source code. With all changes above, your environment is ready and can update your code to add SSO to your Teams app.
   
    You can find samples in following pages:
-    - TeamsFx SDK: https://www.nuget.org/packages/Microsoft.TeamsFx/
     - Sample Code: under `{{TEAMSAPP_FOLDER}}/TeamsFx-Auth/Bot`
 
    Example for TeamsFx Bot template
    
    1. Create `{{PROJECT_FOLDER}}/Config.cs` and replace all with following lines:
     ```
-    using Microsoft.TeamsFx.Configuration;
+    using Microsoft.AspNetCore.Authentication;
 
     namespace {{YOUR_NAMESPACE}}
     {
@@ -645,7 +645,15 @@ For Teams Bot Applications
    2. Move `{{TEAMSAPP_FOLDER}}/TeamsFx-Auth/Bot/SSO` and `{{TEAMSAPP_FOLDER}}/TeamsFx-Auth/Bot/Pages` to `{{PROJECT_FOLDER}}/`
      > Note: Remember to replace '{YOUR_NAMESPACE}' with your project namespace.
 
-   3. Open `{{PROJECT_FOLDER}}/Program.cs`, find following line:
+   3. Remove `{{PROJECT_FOLDER}}/Commands` and `{{PROJECT_FOLDER}}/TeamsBot.cs` files, since they are not used in SSO Bot.
+
+   4. Open `{{PROJECT_FOLDER}}/Program.cs`, remove unnecessary imports:
+   ```
+   using {{YOUR_NAMESPACE}}.commnands;
+   using Microsoft.TeamsFx.Conversation;
+   ```
+   
+    find following line:
     ```
     builder.Services.AddBotAspNetAuthentication(builder.Configuration);
     ```
@@ -670,6 +678,26 @@ For Teams Bot Applications
       builder.Services.AddSingleton<HelloWorldCommandHandler>();
       builder.Services.AddSingleton<GenericCommandHandler>();
       ```
+
+    Find and delete the following lines:
+    ```
+    // Keep the ConversationBot to maintain compatibility with TeamsFx SDK
+    builder.Services.AddSingleton(sp =>
+    {
+        var options = new ConversationOptions()
+        {
+            Adapter = sp.GetService<CloudAdapter>(),
+            Command = new CommandOptions()
+            {
+                Commands = new List<ITeamsCommandHandler> { 
+                    sp.GetService<HelloWorldCommandHandler>(), 
+                    sp.GetService<GenericCommandHandler>() 
+                }
+            }
+        };
+        return new ConversationBot(options);
+    });
+    ```
 
     Find the following code:
       ```
