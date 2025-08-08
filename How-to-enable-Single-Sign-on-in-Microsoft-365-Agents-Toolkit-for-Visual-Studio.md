@@ -485,11 +485,9 @@ For Teams Bot Applications
       # Generate runtime appsettings to JSON file
       - uses: file/createOrUpdateJsonFile
         with:
-          target: ../{{PROJECT_FOLDER}}//appsettings.json
+          target: ../{{PROJECT_FOLDER}}//appsettings.Development.json
           content:
-            BOT_TYPE: 'MultiTenant'
-            BOT_ID: ${{BOT_ID}}
-            BOT_PASSWORD: ${{SECRET_BOT_PASSWORD}}
+            ...
             TeamsFx:
               Authentication:
                 ClientId: ${{AAD_APP_CLIENT_ID}}
@@ -548,10 +546,11 @@ For Teams Bot Applications
          TeamsFx__Authentication__Bot__InitiateLoginEndpoint: uri('https://${webApp.properties.defaultHostName}', 'bot-auth-start')
          TeamsFx__Authentication__OAuthAuthority: uri(m365OauthAuthorityHost, m365TenantId)
          TeamsFx__Authentication__ApplicationIdUri: 'api://botid-${identity.properties.clientId}'
-         BOT_ID: identity.properties.clientId
-         BOT_TENANT_ID: identity.properties.tenantId
-         BOT_TYPE: 'UserAssignedMsi'
+         WEBSITE_RUN_FROM_PACKAGE: '1'
+         Connections__BotServiceConnection__Settings__ClientId: identity.properties.clientId
+         Connections__BotServiceConnection__Settings__TenantId: identity.properties.tenantId
          RUNNING_ON_AZURE: '1'
+         TokenValidation__Audiences__0: identity.properties.clientId
      }
    }
    ```
