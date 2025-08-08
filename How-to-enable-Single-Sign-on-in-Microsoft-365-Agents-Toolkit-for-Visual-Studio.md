@@ -447,7 +447,7 @@ For Teams Bot Applications
         a. ClientId: Microsoft Entra app client id
         b. ClientSecret: Microsoft Entra app client secret
         c. OAuthAuthority: Microsoft Entra app oauth authority
-      [HelpLink](https://github.com/OfficeDev/TeamsFx/wiki/Available-actions-in-Teams-Toolkit#fileupdatejson)
+      [HelpLink](https://github.com/OfficeDev/microsoft-365-agents-toolkit/wiki/Available-actions-in-Microsoft-365-Agents-Toolkit#fileupdatejson)
 
    Example for TeamsFx Bot template
 
