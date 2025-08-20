@@ -2114,6 +2114,7 @@ Go to [the official website](https://dotnet.microsoft.com/download) to download 
 #### How to install Azure Functions Core Tools
 
 Go to [the official website](https://github.com/Azure/azure-functions-core-tools) to install the `Azure Functions Core Tools v4`.
+
 Use `func --version` to verify that the installed version matches the range specified in `m365agents.local.yml`. For example, `~4.0.4670` allows compatibility with all `4.0.x` versions, while `^4.0.4670` supports the latest updates within v4.
 
 > Note: Please restart all your Visual Studio Code instances after the installation is finished.
