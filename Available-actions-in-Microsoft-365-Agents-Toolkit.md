@@ -1893,7 +1893,7 @@ The **`devTool/install`** action is designed to automate the installation of var
 1. Resolving local SSL certificates.
 2. Installing Azure Functions Core Tools.
 3. Installing .NET SDK.
-4. Installing Teams App Test Tool.
+4. Installing Microsoft 365 Agents Playground (previously known as Teams App Test Tool).
 
 The guide provides a comprehensive overview, input validation rules, output specifications, and potential errors along with troubleshooting tips.
 
@@ -1912,8 +1912,8 @@ The guide provides a comprehensive overview, input validation rules, output spec
 3. **Resolve .NET SDK:**
    - Install .NET SDK based on configuration.
 
-4. **Resolve Test Tool:**
-   - Install Teams App Test Tool and manage versioning.
+4. **Resolve Agents Playground:**
+   - Install Microsoft 365 Agents Playground (previously known as Teams App Test Tool) and manage versioning.
 
 5. **Resolve NodeJS:**
    - Check and Install NodeJS if not installed.
@@ -1970,8 +1970,8 @@ with:
 - **dotnet** (optional, boolean): Determines if the .NET SDK should be installed.
 
 - **testTool**:
-  - **version** (required, string/integer): Specifies the version number of Teams App Test Tool.
-  - **symlinkDir** (required, string): Directory path for symlinked binaries for the Teams App Test Tool.
+  - **version** (required, string/integer): Specifies the version number of Microsoft 365 Agents Playground.
+  - **symlinkDir** (required, string): Directory path for symlinked binaries for the Microsoft 365 Agents Playground.
 - **nodejs**:
   - **symlinkDir** (required, string): Directory path for symlinked binaries for the NodeJS.
 
@@ -1998,7 +1998,7 @@ writeToEnvironmentFile:
 - **sslKeyFile**: Path to the SSL key file.
 - **funcPath**: Path to the Azure Functions Core Tools binary.
 - **dotnetPath**: Path to the .NET binary.
-- **testToolPath**: Path to the Teams App Test Tool binary.
+- **testToolPath**: Path to the Microsoft 365 Agents Playground binary.
 
 ---
 ## Detailed Task Descriptions
@@ -2073,9 +2073,9 @@ The `resolveDotnet` function determines if and how the .NET SDK is installed bas
 
 ---
 
-### 4. Install Teams App Test Tool
+### 4. Install Microsoft 365 Agents Playground (previously known as Teams App Test Tool)
 
-The `resolveTestTool` function manages the installation and required configuration for the Teams App Test Tool.
+The `resolveTestTool` function manages the installation and required configuration for the Microsoft 365 Agents Playground.
 
 #### Potential Errors and Troubleshooting
 
