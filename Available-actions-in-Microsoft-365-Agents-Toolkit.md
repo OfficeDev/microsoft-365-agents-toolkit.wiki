@@ -1574,7 +1574,7 @@ When executing the `teamsApp/extendToM365` action, various errors can occur. Bel
 - **Solution:** Verify the side-loading service endpoint and ensure the input package ZIP file is valid.
 
 ## Known issues
-**1. When provisioning declarative agents in Agents Toolkit, user could encounter 403 error even if user has necessary permission for the sensitivity label set in your agent. This is a temporary limitation of backend service and will be fixed soon. **
+**1. When provisioning declarative agents in Agents Toolkit, you could encounter 403 error even if you have necessary permission for the sensitivity label set in your agent. This is a temporary limitation of backend service and will be fixed soon.**
 
 **Error message:** SensitivityLabelsMismatch: User does not have the necessary sensitivity label to acquire the title.
 
