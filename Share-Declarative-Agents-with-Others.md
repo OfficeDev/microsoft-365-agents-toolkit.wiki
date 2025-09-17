@@ -1,0 +1,70 @@
+## Share declarative agents to your team with ATK
+
+For developers building declarative agents for Copilot, a common requirement is the ability to share these agents with team members or specific audiences within their organization. Starting with version 6.2.0 of the Microsoft 365 Agents Toolkit (ATK), this process has become significantly more streamlined and user-friendly.
+
+### 🚀 What’s New in ATK v6.2.0 - Developers can now:
+
+- Specify access permissions for their agents — either to selected individuals or group of users.
+- Share agents across the entire tenant with just a few clicks.
+- Generate a shareable link that recipients can use to instantly accept and access the shared agent.
+
+This functionality is available in both ATK for VS Code and ATK CLI.
+
+### Prerequisites
+- The M365 account you used for deploying declarative agent must have [M365 Copilot license](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/prerequisites#organizations-with-microsoft-365-copilot-licenses).
+
+<img width="285" height="167" alt="image" src="https://github.com/user-attachments/assets/ad533d7e-21af-4e66-8f0e-57b97139456b" />
+
+### Known Limitations
+- Deploy an advanced declarative agents that have actions or api plugins are not supported by the Copilot platform yet. This support is coming on the way!
+
+### How to share - walkthrough
+
+#### In ATK VS Code
+
+1. Open your declarative agent project in VS Code and open the ATK panel.
+
+2. Navigate to the lifecycle control in ATK panel and click `Share`.
+
+> ⚠️ **Important!** — Run the `Provision` lifecycle before sharing. Provision ensures your agent is deployed to Copilot with the correct shareable scope.
+
+<img width="1282" height="739" alt="image" src="https://github.com/user-attachments/assets/b68e73f0-3ab7-4952-b102-1b1736d585ca" />
+
+3. Choose the audience: Select "Share access with selected users" and then enter individual emails, or group email address.
+<img width="599" height="114" alt="image" src="https://github.com/user-attachments/assets/ac8d9a75-452f-4fb7-82ce-f73a4f788ba7" />
+
+Or select “Share with all tenant users.”
+
+<img width="596" height="110" alt="image" src="https://github.com/user-attachments/assets/b8eb15e2-656c-4839-a527-3056999ca20b" />
+
+4. Get a shareable link - on successful sharing you will see a notification appear in right bottom corner:
+<img width="455" height="111" alt="image" src="https://github.com/user-attachments/assets/fcb0ecda-4069-465e-8b4d-01cb33f8681d" />
+
+Now you can navigate to env.dev file to get the shareable link: 
+<img width="1072" height="319" alt="image" src="https://github.com/user-attachments/assets/d787a336-987a-4937-8675-bc0b72d5c3c8" />
+
+5. Copy the link and send to your colleagues. Recipients click Accept to gain access.
+
+#### In ATK CLI
+
+1. From your agent project folder, run the ATK CLI command `atk share`:
+
+example below - replace placeholders with your values: 
+```
+# Share to all tenant users
+$ atk share --scope tenant -i false
+
+# Share to selected users
+$ atk share --scope users --email 'xxx@sampleorganization.com' -i false
+```
+2. Copy the share link from env.dev file and send to your colleagues. Recipients click Accept to gain access. 
+
+> **Notes:** Pre-steps should have been done are create agents and provision the agents. Example as below:
+> ```
+> # Create declarative agents
+> $ atk new -n da -c declarative-agent -with-plugin no -i false
+> 
+> # provision declarative agents
+> $ atk provision
+> ```
+
