@@ -28,7 +28,7 @@ This functionality is available in both ATK for VS Code and ATK CLI.
 
 > ⚠️ **Important!** — Run the `Provision` lifecycle before sharing. Provision ensures your agent is deployed to Copilot with the correct shareable scope.
 
-<img width="1282" height="739" alt="image" src="https://github.com/user-attachments/assets/b68e73f0-3ab7-4952-b102-1b1736d585ca" />
+<img width="972" height="626" alt="image" src="https://github.com/user-attachments/assets/46f21997-f0d9-4111-b36c-f608ef75919a" />
 
 3. Choose the audience: Select "Share access with selected users" and then enter individual emails, or group email address.
 <img width="599" height="114" alt="image" src="https://github.com/user-attachments/assets/ac8d9a75-452f-4fb7-82ce-f73a4f788ba7" />
