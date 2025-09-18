@@ -1587,6 +1587,12 @@ When executing the `teamsApp/extendToM365` action, various errors can occur. Bel
     },
 ```
 
+**2. When provisioning declarative agents in Agents Toolkit, you could encounter 403 error to upload agent with `Personal` scope. This is because the ECS flight configuration which is exposed to all users by default hasn't been rolled out to all tenants.**
+
+**Error message:** Forbidden: Uploading TenantPersonal package is not enabled for the user.
+
+**Workaround:** You could set `TEAMSFX_BUILDER_API` feature toggle to `false` and restart VS Code instance before provisioning again.
+
 # file/createOrUpdateEnvironmentFile
 ## Overview
 
