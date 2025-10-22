@@ -15,7 +15,7 @@ This action will create a new Microsoft Entra app to authenticate users if the e
 
 ## Overview
 
-The `aadApp/create` action allows you to create a Microsoft Entra application with an optional client secret. This action generates identifiers such as `clientId`, `objectId`, `tenantId`, `authority`, and `authorityHost`, which are essential for managing the Microsoft Entra application. If required, a client secret can also be generated.
+The `aadApp/create` action allows you to create a Microsoft Entra application with an optional client secret and/or an optional service principal. This action generates identifiers such as `clientId`, `objectId`, `tenantId`, `authority`, and `authorityHost`, which are essential for managing the Microsoft Entra application. If required, a client secret and/or a service principal can also be generated.
 
 ## Syntax:
 ```
@@ -23,6 +23,7 @@ The `aadApp/create` action allows you to create a Microsoft Entra application wi
     with:
       name: <your-application-name> # Required. when you run aadApp/update, the Microsoft Entra app name will be updated based on the definition in manifest. If you don't want to change the name, make sure the name in Microsoft Entra manifest is the same with the name defined here.
       generateClientSecret: true # Required. If the value is false, the action will not generate client secret for you
+      generateServicePrincipal: true # Optional. Only available in schema version `v1.11` and later. If the value is true, the action will generate a service principal for the app. The default value is `false`.
       signInAudience: "AzureADMyOrg" # Required. Specifies what Microsoft accounts are supported for the current application. Supported values are: `AzureADMyOrg`, `AzureADMultipleOrgs`, `AzureADandPersonalMicrosoftAccount`, `PersonalMicrosoftAccount`.
       clientSecretExpireDays: 180 # Optional. Only available in schema version `v1.5` and later. Specify the lifetime of a client secret. The default value is 180 days.
       clientSecretDescription: "some description" # Optional. Only available in schema version `v1.5` and later. Add a description for the client secret. The default value is `default`.
@@ -56,14 +57,15 @@ writeToEnvironmentFile:
   authorityHost: AUTHORITY_HOST_ENV_VAR
 ```
 
-**Creating an App With a Client Secret:**
+**Creating an App With a Client Secret and Service Principal used for bot registration:**
 ```yaml
 name: Create My Entra App With Secret
 uses: aadApp/create
 with:
   name: MyAppWithSecret
   generateClientSecret: true
-  signInAudience: AzureADMyOrg
+  generateServicePrincipal: true
+  signInAudience: AzureADMultipleOrgs
   clientSecretExpireDays: 90
   clientSecretDescription: "My client secret"
 writeToEnvironmentFile:
@@ -79,6 +81,7 @@ writeToEnvironmentFile:
 
 - **name** (Required): Specifies the name of the Microsoft Entra application.
 - **generateClientSecret** (Required): Indicates whether a client secret should be generated (`true` or `false`).
+- **generateServicePrincipal** (Optional): Indicates whether a service principal should be generated (`true` or `false`).
 - **signInAudience** (Required): Specifies the supported Microsoft accounts. Possible values are:
   - `AzureADMyOrg`
   - `AzureADMultipleOrgs`
@@ -92,8 +95,9 @@ writeToEnvironmentFile:
 
 1. The `name` of the Microsoft Entra application must be a non-empty string and less than or equal to 120 characters.
 2. The `generateClientSecret` must be a boolean value.
-3. The `signInAudience` must be one of the allowed values.
-4. The `clientSecretExpireDays`, if specified, must be a positive integer.
+3. The `generateServicePrincipal` must be a boolean value.
+4. The `signInAudience` must be one of the allowed values.
+5. The `clientSecretExpireDays`, if specified, must be a positive integer.
 
 ## Output Specification
 
@@ -147,6 +151,10 @@ Includes the above variables and additionally:
 8. **ClientSecretNotAllowedError**
    - **Reason**: Client secrets are not allowed as per the application policy configured by your tenant admin.
    - **Solution**: You can create a [M365 developer tenant](https://developer.microsoft.com/en-us/microsoft-365/dev-program) and login to that tenant to continue development or create an Entra app manually with the help of your tenant admin and follow [Use an existing Microsoft Entra app for your Teams app](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/provision#use-an-existing-microsoft-entra-app-for-your-teams-app) or [Use an existing Microsoft Entra app for your bot](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/provision#use-an-existing-microsoft-entra-app-for-your-bot) to configure the Entra app manually.
+
+9. **DeveloperPortalAPIFailedSystemError**
+   - **Reason**: If you're having 403 error, you may check whether you're signing in your M365 account with admin. Admin must be assigned a supported Microsoft Entra role or a custom role with a supported role permission to create service principal.
+   - **Solution**: You can assign your admin account `Application Administrator` or `Cloud Application Administrator` role to be able to [create service principal for your AAD app](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-serviceprincipals?view=graph-rest-1.0&tabs=http#permissions). 
 
 ### General Troubleshooting Steps:
 
