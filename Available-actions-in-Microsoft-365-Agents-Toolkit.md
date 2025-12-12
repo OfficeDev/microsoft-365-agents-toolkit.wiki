@@ -159,13 +159,12 @@ Includes the above variables and additionally:
    - **Solution**: You can assign your admin account `Application Administrator` or `Cloud Application Administrator` role to be able to [create service principal for your AAD app](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-serviceprincipals?view=graph-rest-1.0&tabs=http#permissions).
 
 Alternatively, you can manually create the service principal by following these steps:
-     1. Go to your `env/.env.local` file and locate the `BOT_ID` value.
-     2. Navigate to the [Azure Portal - Microsoft Entra ID Overview](https://portal.azure.com/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview).
-     3. Search for the `BOT_ID` in the search box.
-     4. Click the link shown in the search results (refer to the sample picture below for guidance).
+1. Go to your `env/.env.local` file and locate the `BOT_ID` value.
+2. Navigate to the [Azure Portal - Microsoft Entra ID Overview](https://portal.azure.com/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview).
+3. Search for the `BOT_ID` in the search box.
+4. Click the link shown in the search results (refer to the sample picture below for guidance).
 
-<img width="1551" height="363" alt="image" src="https://github.com/user-attachments/assets/205cf60f-fbe6-448b-9647-2169ab916c54" />
-
+<img width="942" height="220" alt="image" src="https://github.com/user-attachments/assets/340ea6ac-a03f-49d2-9246-c42089fc7be2" />
 
 ### General Troubleshooting Steps:
 
