@@ -13,6 +13,8 @@ For information on environments, visit [Environments](https://aka.ms/teamsfx-v5.
 # aadApp/create
 This action will create a new Microsoft Entra app to authenticate users if the environment variable that stores clientId is empty.
 
+> **⚠️ Known Issue**: Admin users may encounter a 403 error when creating Microsoft Entra apps with service principals. If you experience this issue, you'll need to manually create the service principal. See **DeveloperPortalAPIFailedSystemError** below for more details and solutions.
+
 ## Overview
 
 The `aadApp/create` action allows you to create a Microsoft Entra application with an optional client secret and/or an optional service principal. This action generates identifiers such as `clientId`, `objectId`, `tenantId`, `authority`, and `authorityHost`, which are essential for managing the Microsoft Entra application. If required, a client secret and/or a service principal can also be generated.
@@ -154,7 +156,16 @@ Includes the above variables and additionally:
 
 9. **DeveloperPortalAPIFailedSystemError**
    - **Reason**: If you're having 403 error, you may check whether you're signing in your M365 account with admin. Admin must be assigned a supported Microsoft Entra role or a custom role with a supported role permission to create service principal.
-   - **Solution**: You can assign your admin account `Application Administrator` or `Cloud Application Administrator` role to be able to [create service principal for your AAD app](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-serviceprincipals?view=graph-rest-1.0&tabs=http#permissions). 
+   - **Solution**: You can assign your admin account `Application Administrator` or `Cloud Application Administrator` role to be able to [create service principal for your AAD app](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-serviceprincipals?view=graph-rest-1.0&tabs=http#permissions).
+
+Alternatively, you can manually create the service principal by following these steps:
+     1. Go to your `env/.env.local` file and locate the `BOT_ID` value.
+     2. Navigate to the [Azure Portal - Microsoft Entra ID Overview](https://portal.azure.com/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview).
+     3. Search for the `BOT_ID` in the search box.
+     4. Click the link shown in the search results (refer to the sample picture below for guidance).
+
+<img width="1551" height="363" alt="image" src="https://github.com/user-attachments/assets/205cf60f-fbe6-448b-9647-2169ab916c54" />
+
 
 ### General Troubleshooting Steps:
 
