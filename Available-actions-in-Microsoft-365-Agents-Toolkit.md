@@ -1540,6 +1540,7 @@ This action will upload your app as M365 title, so it can be viewed on Outlook a
   - uses: teamsApp/extendToM365 # Extend your Teams app to Outlook and the Microsoft 365 app
     with:
       appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip # Required. Relative path to the built app package.
+      scope: shared # Optional. The scope of the app (only works for declarative agent). "personal" is only visible to the owners. "shared" can be visible to other users in the tenant. Default is personal. This parameter is introduced in v1.11
     writeToEnvironmentFile: # Write the information of created resources into environment file for the specified environment variable(s).
       titleId: M365_TITLE_ID # Required. The ID of M365 title.
       appId: M365_APP_ID # Required. The app ID of M365 title.
