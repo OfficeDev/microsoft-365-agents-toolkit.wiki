@@ -15,7 +15,14 @@ This functionality is available in both ATK for VS Code and ATK CLI.
 
 <img width="285" height="167" alt="image" src="https://github.com/user-attachments/assets/ad533d7e-21af-4e66-8f0e-57b97139456b" />
 
-- `Share` feature in ATK or `atk share` command in ATK CLI requires the v1.10 or above of the m365agents.yml file schema. Make sure your project is using the supported yml schema or upgrade ATK/ATK CLI and generate a project with right yml version.
+- The Share feature in ATK, or the `atk share` command in the ATK CLI, requires your project to use m365agents.yml schema version v1.10 or above. Please verify that your project is using a supported schema version, or upgrade your ATK/ATK CLI and regenerate the project to obtain the correct yml version.
+
+If your project is still on v1.9 or any other unsupported schema, you can upgrade the Agent Toolkit in VS Code to v6.5.x or later, and upgrade ATK CLI to v1.1.5 or above. After upgrading, generate a new project to ensure the yml schema version supports the Share feature.
+
+If you want to manually upgrade to supported yml schema for your existing project, just specify a correct version number in m365agents.yml file: 
+
+<img width="674" height="156" alt="image" src="https://github.com/user-attachments/assets/877d6c7b-733d-4506-b254-27c32e3c07de" />
+
 
 ### Known Limitations
 - Deploy an advanced declarative agents that have actions or api plugins are not supported by the Copilot platform yet. This support is coming on the way!
