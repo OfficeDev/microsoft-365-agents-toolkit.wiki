@@ -2,7 +2,7 @@
 
 For developers building declarative agents for Copilot, a common requirement is the ability to share these agents with team members or specific audiences within their organization. Starting with version 6.2.0 of the Microsoft 365 Agents Toolkit (ATK), this process has become significantly more streamlined and user-friendly.
 
-### 🚀 What’s New in ATK v6.2.0 - Developers can now:
+### 🚀 What’s New in ATK v6.4.0 - Developers can now:
 
 - Specify access permissions for their agents — either to selected individuals or group of users.
 - Share agents across the entire tenant with just a few clicks.
@@ -12,6 +12,7 @@ This functionality is available in both ATK for VS Code and ATK CLI.
 
 ### Prerequisites
 - The M365 account you used for deploying declarative agent must have [M365 Copilot license](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/prerequisites#organizations-with-microsoft-365-copilot-licenses).
+- `Share` feature in ATK or `atk share` command in ATK CLI requires the v1.10 or above of the m365agents.yml file schema. Make sure your project is using the supported yml schema or upgrade ATK/ATK CLI and generate a project with right yml version.
 
 <img width="285" height="167" alt="image" src="https://github.com/user-attachments/assets/ad533d7e-21af-4e66-8f0e-57b97139456b" />
 
