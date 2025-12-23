@@ -15,13 +15,20 @@ This functionality is available in both ATK for VS Code and ATK CLI.
 
 <img width="285" height="167" alt="image" src="https://github.com/user-attachments/assets/ad533d7e-21af-4e66-8f0e-57b97139456b" />
 
-- The Share feature in ATK, or the `atk share` command in the ATK CLI, requires your project to use m365agents.yml schema version v1.10 or above. Please verify that your project is using a supported schema version, or upgrade your ATK/ATK CLI and regenerate the project to obtain the correct yml version.
+- M365agents.yml schema version v1.10 or above.
+- ATK VS Code v6.4.0 or above.
+- ATK CLI v1.14 or above.
 
-If your project is still on v1.9 or any other unsupported schema, you can upgrade the Agent Toolkit in VS Code to v6.5.x or later, and upgrade ATK CLI to v1.1.5 or above. After upgrading, generate a new project to ensure the yml schema version supports the Share feature.
+The Share feature in ATK, or the `atk share` command in the ATK CLI, requires your project to use m365agents.yml schema version v1.10 or above. Please verify that your project is using a supported schema version. If your project is still on any unsupported schema, you can upgrade the Agent Toolkit/the ATK CLI and regenerate the project to obtain the correct yml version which supports the Share feature.
 
-If you want to manually upgrade to supported yml schema for your existing project, just specify a correct version number in m365agents.yml file: 
+If you want to share an existing agent instead of generating a new one, manually update the version field in the m365agents.yml file to a supported schema (v1.10 or later) and add the `scope` parameter.
 
 <img width="674" height="156" alt="image" src="https://github.com/user-attachments/assets/877d6c7b-733d-4506-b254-27c32e3c07de" />
+
+Add the `scope` parameter, set the value to "shared"
+<img width="611" height="433" alt="image" src="https://github.com/user-attachments/assets/1197b284-97fa-482b-96bf-ef688314448d" />
+<img width="776" height="319" alt="image" src="https://github.com/user-attachments/assets/8690e263-507a-4608-9069-d942177fe0ed" />
+
 
 
 ### Known Limitations
