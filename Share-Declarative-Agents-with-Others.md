@@ -12,9 +12,10 @@ This functionality is available in both ATK for VS Code and ATK CLI.
 
 ### Prerequisites
 - The M365 account you used for deploying declarative agent must have [M365 Copilot license](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/prerequisites#organizations-with-microsoft-365-copilot-licenses).
-- `Share` feature in ATK or `atk share` command in ATK CLI requires the v1.10 or above of the m365agents.yml file schema. Make sure your project is using the supported yml schema or upgrade ATK/ATK CLI and generate a project with right yml version.
 
 <img width="285" height="167" alt="image" src="https://github.com/user-attachments/assets/ad533d7e-21af-4e66-8f0e-57b97139456b" />
+
+- `Share` feature in ATK or `atk share` command in ATK CLI requires the v1.10 or above of the m365agents.yml file schema. Make sure your project is using the supported yml schema or upgrade ATK/ATK CLI and generate a project with right yml version.
 
 ### Known Limitations
 - Deploy an advanced declarative agents that have actions or api plugins are not supported by the Copilot platform yet. This support is coming on the way!
