@@ -21,7 +21,7 @@ This functionality is available in both ATK for VS Code and ATK CLI.
 
 ### Known Limitations
 
-- Deploy an advanced declarative agents that have actions or api plugins are not supported by the Copilot platform yet. This support is coming on the way!
+- Deploy an **advanced declarative agents** that have actions or api plugins are not supported by the Copilot platform yet. For advanced declarative agents, the agent scope environment parameter must be set to "Personal" to avoid provision failure.
 
 ### How to share - walkthrough
 
@@ -75,7 +75,7 @@ $ atk share --scope users --email 'xxx@sampleorganization.com' -i false
 
 ### About YAML schema: 
 
-The Share feature in ATK, or the `atk share` command in the ATK CLI, requires your project to use m365agents.yml schema version v1.10 or above. Please verify that your project is using a supported schema version. If your project is still on any unsupported schema, you can upgrade the Agent Toolkit/the ATK CLI and regenerate the project to obtain the correct yml version which supports the Share feature.
+The Share feature in ATK, or the `atk share` command in the ATK CLI, requires your project to use m365agents.yml schema version **v1.10** or above. Please verify that your project is using a supported schema version. If your project is still on any unsupported schema, you can upgrade the Agent Toolkit/the ATK CLI and regenerate the project to obtain the correct yml version which supports the Share feature.
 
 If you want to share an existing agent instead of generating a new one, manually update the version field in the m365agents.yml file to a supported schema (v1.10 or later) and add the `scope` parameter.
 
@@ -86,4 +86,5 @@ Add the `scope` parameter, set the value to "shared"
 <img width="611" height="433" alt="image" src="https://github.com/user-attachments/assets/1197b284-97fa-482b-96bf-ef688314448d" /></br>
 <img width="776" height="319" alt="image" src="https://github.com/user-attachments/assets/8690e263-507a-4608-9069-d942177fe0ed" />
 
+- Note that for advanced declarative agents, the scope must be set to **"personal"** to avoid provision error.
 
