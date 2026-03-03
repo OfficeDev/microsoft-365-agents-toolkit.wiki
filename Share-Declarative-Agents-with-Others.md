@@ -21,7 +21,7 @@ This functionality is available in both ATK for VS Code and ATK CLI.
 
 ### Known Limitations
 
-- Deploy an **advanced declarative agents** that have actions or api plugins are not supported by the Copilot platform yet. For advanced declarative agents, the agent scope environment parameter must be set to "Personal" to avoid provision failure.
+- Deploy an **advanced declarative agents** that have actions or api plugins are not supported by the Copilot platform yet. For advanced declarative agents, the agent_scope environment parameter must be set to "Personal" to avoid provision failure.
 
 ### How to share - walkthrough
 
