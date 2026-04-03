@@ -15,8 +15,8 @@ Extend your app across Microsoft 365
 * [Add  Outlook Add-in to a Teams app](https://learn.microsoft.com/microsoftteams/platform/m365-apps/combine-office-add-in-and-teams-app)
 
 App settings and Microsoft Entra Apps
-* [Manage Application settings with Teams Toolkit](https://aka.ms/teamsfx-add-appsettings)
-* [Manage Microsoft Entra Application Registration with Teams Toolkit](https://aka.ms/teamsfx-aad-manifest)
+* [Manage Application settings with Microsoft 365 Agents Toolkit](https://aka.ms/teamsfx-add-appsettings)
+* [Manage Microsoft Entra Application Registration with Microsoft 365 Agents Toolkit](https://aka.ms/teamsfx-aad-manifest)
 * [Use an existing Microsoft Entra app](https://learn.microsoft.com/microsoftteams/platform/toolkit/use-existing-aad-app)
 * [Use a multi-tenant Microsoft Entra app](https://github.com/OfficeDev/TeamsFx/wiki/Multi-tenancy-Support-for-Microsoft-Entra-app)
 
@@ -26,8 +26,8 @@ Configure multiple capabilities
 * [How to configure Message Extension capability within your Teams app](https://aka.ms/teamsfx-add-message-extension)
 
 Add Authentication to your app
-* [How to add single sign on in Teams Toolkit for Visual Studio Code](https://aka.ms/teamsfx-add-sso)
-* [How to enable Single Sign-on in Teams Toolkit for Visual Studio](https://github.com/OfficeDev/TeamsFx/wiki/How-to-enable-Single-Sign-on-in-Teams-Toolkit-for-Visual-Studio)
+* [How to add single sign on in Microsoft 365 Agents Toolkit for Visual Studio Code](https://aka.ms/teamsfx-add-sso)
+* [How to enable Single Sign-on in Microsoft 365 Agents Toolkit for Visual Studio](https://github.com/OfficeDev/TeamsFx/wiki/How-to-enable-Single-Sign-on-in-Teams-Toolkit-for-Visual-Studio)
 
 Connect to cloud resources
 * [How to integrate Azure Functions with your Teams app](https://github.com/OfficeDev/TeamsFx/wiki/How-to-integrate-Azure-Functions-with-your-Teams-app)
