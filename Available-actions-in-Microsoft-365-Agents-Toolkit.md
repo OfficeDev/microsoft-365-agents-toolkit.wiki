@@ -1612,6 +1612,83 @@ When executing the `teamsApp/extendToM365` action, various errors can occur. Bel
 
 **Workaround:** You could set `TEAMSFX_BUILDER_API` feature toggle to `false` and restart VS Code instance before provisioning again.
 
+# copilotAgent/publish
+
+This action publishes your Copilot agent to Microsoft 365. It can be used in either provision (for personal/shared scope) or publish (for tenant scope) stages. The action is designed specifically for publishing agents, while `teamsApp/extendToM365` is the general-purpose action for extending Teams apps to Microsoft 365. For long term, this action will replace the existing `teamsApp/extendToM365` action in agent templates.
+
+## Action Functionality
+- Upload the app package to Microsoft 365
+- Publish the agent with the specified scope (Personal, Shared, or Tenant)
+- Output the title ID, app ID, and share link (for shared scope) of the agent
+
+## Syntax
+
+```yaml
+- uses: copilotAgent/publish
+  with:
+    appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip # Required. Relative path to the built app package.
+    scope: ${{AGENT_SCOPE}} # Optional. Scope of the agent. 'personal' is only visible to the owners. 'shared' can be visible to other users in the tenant. 'tenant' is visible to all users in the tenant. Default is 'personal'.
+  writeToEnvironmentFile:
+    titleId: M365_TITLE_ID # Required. The ID of M365 title.
+    appId: M365_APP_ID # Required. The app ID of M365 title.
+    shareLink: SHARE_LINK # Optional. Generated when scope is shared.
+```
+
+## Input Validation Rules
+The action requires specific input parameters which must be defined within a `with` object. Below are the required inputs and their validation rules:
+
+### Required Inputs
+- **appPackagePath (string):** Path to the app package. This should be a valid file path to the app package ZIP file.
+  - _Examples:_
+    ```yaml
+    with:
+      appPackagePath: "./path/to/app/package.zip"
+    ```
+
+## Output Specification
+On successful execution, the action outputs specific values stored in environment variables defined within the `writeToEnvironmentFile` object. The keys represent the output names, and the values correspond to the environment variable names.
+
+### Required Outputs
+- **titleId:** The ID of the M365 title.
+- **appId:** The App ID of the M365 title.
+
+  - _Examples:_
+    ```yaml
+    writeToEnvironmentFile:
+      titleId: "M365_TITLE_ID"
+      appId: "M365_APP_ID"
+    ```
+
+## Examples
+
+### Provision stage (Personal/Shared scope)
+
+```yaml
+provision:
+  - uses: copilotAgent/publish
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+      scope: ${{AGENT_SCOPE}}
+    writeToEnvironmentFile:
+      titleId: M365_TITLE_ID
+      appId: M365_APP_ID
+      shareLink: SHARE_LINK
+```
+
+### Publish stage (Tenant scope)
+
+```yaml
+publish:
+  - uses: copilotAgent/publish
+    with:
+      appPackagePath: ./appPackage/build/appPackage.${{TEAMSFX_ENV}}.zip
+      scope: tenant
+    writeToEnvironmentFile:
+      titleId: M365_PUBLISHED_TITLE_ID
+      appId: M365_PUBLISHED_APP_ID
+```
+
+
 # file/createOrUpdateEnvironmentFile
 ## Overview
 
