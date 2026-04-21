@@ -1614,10 +1614,10 @@ When executing the `teamsApp/extendToM365` action, various errors can occur. Bel
 
 # copilotAgent/publish
 
-This action publishes your Copilot agent to Microsoft 365. It can be used in either provision (for personal/shared scope) or publish (for tenant scope) stages. The action is designed specifically for publishing agents, while `teamsApp/extendToM365` is the general-purpose action for extending Teams apps to Microsoft 365. For long term, this action will replace the existing `teamsApp/extendToM365` action in agent templates.
+This action publishes your Copilot agent to Microsoft 365 Copilot. It can be used in either provision (for personal/shared scope) or publish (for tenant scope) stages. The action is designed specifically for publishing Copilot agents, while `teamsApp/extendToM365` is the action serves for extending Teams apps to Microsoft 365 hubs. For long term, in Copilot agent templates only `copilotAgent/publish` will be used. 
 
 ## Action Functionality
-- Upload the app package to Microsoft 365
+- Upload the app package to Microsoft 365 Copilot
 - Publish the agent with the specified scope (Personal, Shared, or Tenant)
 - Output the title ID, app ID, and share link (for shared scope) of the agent
 
