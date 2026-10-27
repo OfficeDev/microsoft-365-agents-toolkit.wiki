@@ -19,9 +19,19 @@ This functionality is available in both ATK for VS Code and ATK CLI.
 - ATK VS Code v6.4.0 or above.
 - ATK CLI v1.14 or above.
 
-### Known Limitations
+<a name="known-limitations"></a>
 
-- Deploy an **advanced declarative agents** that have actions or api plugins are not supported by the Copilot platform yet. For advanced declarative agents, the `scope` parameter of `teamsApp/extendToM365` action in m365agents.yml must be set to "personal" to avoid provision failure.
+### Advanced Declarative Agent sharing
+
+Advanced Declarative Agents with actions or API plugins support **shared scope** when the uploading account is allowed by the tenant's **Advanced package uploads** setting.
+
+Starting **October 26, 2026**, this setting defaults to **All users** for tenants that have not already made an explicit choice. Existing selections of **No users** or **Specific users or groups** remain in effect.
+
+- **New projects created with updated Toolkit templates:** Dev/remote provisioning defaults to `shared` scope. Local debugging remains `personal`, where a local profile is provided, to keep temporary debug agents isolated.
+- **Existing projects:** Explicitly configured scopes are preserved, and omitted scope still defaults to `personal`. Projects are not automatically migrated or rewritten.
+- **Successful shared provisioning:** Toolkit returns a share link. Use `Share` to grant access to the intended users or groups; shared scope alone does not grant access to all tenant users.
+- **Uploads blocked by tenant policy:** Toolkit explains the **Advanced package uploads** setting and asks you to contact your Microsoft 365 admin to allow your account through **All users** or **Specific users or groups**. It does not silently change the requested scope.
+- **Subsequent shared uploads:** Increase the app manifest `version` before uploading an update; Toolkit does not automatically increment it.
 
 ### How to share - walkthrough
 
@@ -31,7 +41,7 @@ This functionality is available in both ATK for VS Code and ATK CLI.
 
 2. Navigate to the lifecycle control in ATK panel and click `Share`.
 
-> ⚠️ **Important!** — Run the `Provision` lifecycle before sharing. Provision ensures your agent is deployed to Copilot with the correct shareable scope.
+> ⚠️ **Important!** — Run the `Provision` lifecycle for your dev/remote environment before sharing. Provision ensures your agent is deployed to Copilot with the correct shareable scope. New Advanced Declarative Agent projects created with updated templates write `SHARE_LINK` to `env/.env.dev` after successful shared provisioning.
 
 <img width="972" height="626" alt="image" src="https://github.com/user-attachments/assets/46f21997-f0d9-4111-b36c-f608ef75919a" />
 
@@ -81,10 +91,7 @@ If you want to share an existing agent instead of generating a new one, manually
 
 <img width="674" height="156" alt="image" src="https://github.com/user-attachments/assets/877d6c7b-733d-4506-b254-27c32e3c07de" /></br>
 
-Add the `scope` parameter, set the value to "shared"
+Add the `scope` parameter to the remote upload action (`copilotAgent/publish` in new templates, or `teamsApp/extendToM365` in older projects), set the value to "shared". If it references `${{AGENT_SCOPE}}`, set `AGENT_SCOPE=shared` in `env/.env.dev`. Use a YAML schema version that supports the action in your project.
 
 <img width="611" height="433" alt="image" src="https://github.com/user-attachments/assets/1197b284-97fa-482b-96bf-ef688314448d" /></br>
 <img width="776" height="319" alt="image" src="https://github.com/user-attachments/assets/8690e263-507a-4608-9069-d942177fe0ed" />
-
-- Note that for advanced declarative agents, the scope must be set to **"personal"** to avoid provision error.
-
